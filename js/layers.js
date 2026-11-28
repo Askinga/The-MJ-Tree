@@ -6,7 +6,7 @@ addLayer("a", {
         unlocked: true,
 		points: new Decimal(0),
     }},
-    color: "#4BDC13",
+    color: "#4997EB",
     requires: new Decimal("10"), // Can be a function that takes requirement increases into account
     resource: "ants", // Name of prestige currency
     baseResource: "what?", // Name of resource prestige is based on
