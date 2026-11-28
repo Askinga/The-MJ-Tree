@@ -2,7 +2,7 @@ let modInfo = {
 	name: "The Ant Colony",
 	author: "Askinga/Sanas",
 	pointsName: "ants",
-	modFiles: ["layers.js", "tree.js"],
+	modFiles: ["layers.js", "story.js", "tree.js"],
 
 	discordName: "",
 	discordLink: "",
@@ -52,7 +52,7 @@ function addedPlayerData() { return {
 
 // Display extra things at the top of the page
 var displayThings = [
-	() => "Hunger: "+format(player.hunger.times(100))+"%"
+	() => "Worker Ants Hunger: "+format(player.hunger.times(100))+"%"
 ]
 
 // Determines when the game "ends"
