@@ -52,7 +52,7 @@ function addedPlayerData() { return {
 
 // Display extra things at the top of the page
 var displayThings = [
-	() => "Hunger: "+format(player.hunger.times(100))+"%" : ""
+	() => "Hunger: "+format(player.hunger.times(100))+"%"
 ]
 
 // Determines when the game "ends"
