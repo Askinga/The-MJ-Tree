@@ -30,7 +30,14 @@ addLayer("story", {
         content: [
           ["display-text", "Welcome to the Story layer. New stories unlock when you progress further."],
           "blank",
+		  ["infobox", "story1"],
         ],
       },
     },
+	infoboxes: {
+        story1: {
+            title: "The Premise",
+            body() { return "You start as a lonley queen ant in her colony. Then you unexpectedly gave birth to a worker ant. You eventually find out a tab to allocate that worker ant. What will you allocate it to? You choose." },
+        },
+    }, 
 })
