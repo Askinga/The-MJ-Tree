@@ -37,7 +37,7 @@ addLayer("story", {
 	infoboxes: {
         story1: {
             title: "The Premise",
-            body() { return "You start as a lonley queen ant in her colony. Then you unexpectedly gave birth to a worker ant. You eventually find out a tab to allocate that worker ant. What will you allocate it to? You choose." },
+            body() { return "You start as a lonley queen ant in her colony. Then you unexpectedly gave birth to a worker ant. You eventually find out a tab to allocate that worker ant. Leaf Collectors collect leaf bits from leaves outside the colony. Food Processors turn those leaf bits into food to feed your ants. What will you allocate it to? You choose." },
         },
     }, 
 })
