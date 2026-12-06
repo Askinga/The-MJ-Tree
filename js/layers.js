@@ -102,7 +102,7 @@ addLayer("a", {
 			alert("You nasty cheater! Having negative unallocated ants! As a penalty, hunger is decreased by 10%!")
 			player.hunger = player.hunger.sub(0.1)
 			player.a.collecters = new Decimal(0)
-		    player.a.prpcessers = new Decimal(0)
+		    player.a.processers = new Decimal(0)
 		}
 		if (player.hunger.gt(0)) {
 			player.hunger = player.hunger.sub(drain)
