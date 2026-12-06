@@ -36,7 +36,7 @@ addLayer("a", {
         return new Decimal(1)
     },
 	hungerSlowdown(){
-		return new Decimal(2).times(player.hunger.min(0.5).max(0.1))
+		return (new Decimal(2).times(player.hunger.min(0.5).max(0.1))).div(new Decimal(2).sub(player.hunger.ceil()))
 	},
     row: 0, // Row the layer is in on the tree (0 is the first row)
     layerShown(){return true},
@@ -54,6 +54,10 @@ addLayer("a", {
 				["clickables", ["2"]],
 				"blank",
 				["clickables", ["10"]],
+				"blank",
+			    ["display-text", function(){ return "You have " + format(player.a.leafbits) + " leaf bits<br>You have " + format(player.a.food) + " food"}],
+				"blank",
+				["display-text", function(){ return "Leaf Collecters collect in " + format(player.a.rleaftime) + " seconds<br>Food Processers process in " + format(player.a.rconvtime) + " seconds"}],
 			],
 		},
 		"Upgrades": {
@@ -61,8 +65,8 @@ addLayer("a", {
 				["display-text", "Welcome to the Upgrades tab! In here, you can view your current resources and buy upgrades."],
 				"blank",
 				["display-text", function(){ return "You have " + format(player.a.leafbits) + " leaf bits<br>You have " + format(player.a.food) + " food"}],
-				["display-text", function(){ return "Leaf Collecters collect in " + format(player.a.rleaftime) + " seconds<br>Food Processers process in " + format(player.a.rconvtime) + " seconds"}],
 				"blank",
+				["display-text", function(){ return "Leaf Collecters collect in " + format(player.a.rleaftime) + " seconds<br>Food Processers process in " + format(player.a.rconvtime) + " seconds"}],
 				"upgrades",
 			],
 		},
@@ -94,7 +98,12 @@ addLayer("a", {
 	    timeSpeed = timeSpeed.times(diff)
 		drain = drain.div(100)
 		drain = drain.times(diff)
-		player.hunger = player.hunger.sub(drain)
+		if (player.hunger.gt(0)) {
+			player.hunger = player.hunger.sub(drain)
+		}
+		if (player.hunger.lt(0))
+			player.hunger = new Decimal(0)
+	    },
 		player.a.rleaftime = player.a.rleaftime.sub(timeSpeed)
 		player.a.rconvtime = player.a.rconvtime.sub(timeSpeed)
 
@@ -104,7 +113,7 @@ addLayer("a", {
 	    }
 		if (player.a.rconvtime.lte(0)) {
 			player.a.rconvtime = processTime
-			if (player.a.leafbits.gte(player.a.convertedleafbits)) {
+			if (player.a.leafbits.gte(player.a.convertedleafbits) && player.a.processers.gt(0)) {
 				player.a.food = player.a.food.add(player.a.foodgain)
 				player.a.leafbits = player.a.leafbits.sub(player.a.convertedleafbits)
 			}
