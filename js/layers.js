@@ -101,9 +101,9 @@ addLayer("a", {
 		if (player.hunger.gt(0)) {
 			player.hunger = player.hunger.sub(drain)
 		}
-		if (player.hunger.lt(0))
+		if (player.hunger.lt(0)) {
 			player.hunger = new Decimal(0)
-	    },
+	    }
 		player.a.rleaftime = player.a.rleaftime.sub(timeSpeed)
 		player.a.rconvtime = player.a.rconvtime.sub(timeSpeed)
 
