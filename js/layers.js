@@ -5,6 +5,21 @@ addLayer("a", {
     startData() { return {
         unlocked: true,
 		points: new Decimal(0),
+		unallocated: new Decimal(1),
+		collecters: new Decimal(0),
+		processers: new Decimal(0),
+		hungerdrain: new Decimal(0),
+		leafbitgain: new Decimal(0),
+		foodgain: new Decimal(0),
+		leaftime: new Decimal(0),
+		converttime: new Decimal(0),
+		rleaftime: new Decimal(0),
+		rconvtime: new Decimal(0),
+		convertedleafbits: new Decimal(0),
+		leafbits: new Decimal(0),
+		food: new Decimal(0),
+		totants: new Decimal(1),
+		reqfood: new Decimal(0),
     }},
     color: "#4997EB",
     requires: new Decimal("10"), // Can be a function that takes requirement increases into account
@@ -20,6 +35,131 @@ addLayer("a", {
     gainExp() { // Calculate the exponent on main currency from bonuses
         return new Decimal(1)
     },
+	hungerSlowdown(){
+		return new Decimal(2).times(player.hunger.min(0.5).max(0.1))
+	},
     row: 0, // Row the layer is in on the tree (0 is the first row)
-    layerShown(){return true}
+    layerShown(){return true},
+	tabFormat: {
+		"Worker Professions": {
+			content: [
+				["display-text", "Here is the worker professions. Check the story if do not know what the two professions do!"],
+				"blank",
+				["display-text", function(){ return "You have " + format(player.a.unallocated) + "/" + format(player.a.totants) + " unallocated worker ants<br>Worker ant's hunger decreases by " + format(player.a.hungerdrain) + "% every second."}],
+				"blank",
+				["display-text", function(){ return "You have " + format(player.a.collecters) + " leaf collecter ants.<br>They are producing " + format(player.a.leafbitgain) + " leaf bits every " + format(player.a.leaftime) + " seconds."}],
+				["clickables", ["1"]],
+				"blank",
+				["display-text", function(){ return "You have " + format(player.a.processers) + " food processor ants.<br>They are converting " + format(player.a.convertedleafbits) + " leaf bits to " + format(player.a.foodgain) + " food every " + format(player.a.converttime) + " seconds."}],
+				["clickables", ["2"]],
+				"blank",
+				["clickables", ["10"]],
+			],
+		},
+		"Upgrades": {
+			content: [
+				["display-text", "Welcome to the Upgrades tab! In here, you can view your current resources and buy upgrades."],
+				"blank",
+				["display-text", function(){ return "You have " + format(player.a.leafbits) + " leaf bits<br>You have " + format(player.a.food) + " food"}],
+				["display-text", function(){ return "Leaf Collecters collect in " + format(player.a.rleaftime) + " seconds<br>Food Processers process in " + format(player.a.rconvtime) + " seconds"}],
+				"blank",
+				"upgrades",
+			],
+		},
+	},
+	update(diff) {
+		let drain = new Decimal(0.1)
+		let totAllo = new Decimal(0)
+		let leafTime = new Decimal(10)
+		let processTime = new Decimal(60)
+		let covLeafRatio = new Decimal(5)
+		let covLeafBits = new Decimal(0)
+		let timeSpeed = new Decimal(1)
+		let leafBitGain = new Decimal(1)
+		let foodGain = new Decimal(1)
+		let reqFood = new Decimal(1)
+
+		leafBitGain = leafBitGain.times(player.a.collecters)
+        player.a.leafbitgain = leafBitGain
+		player.a.foodgain = foodGain
+		player.a.unallocated = player.a.totants
+		reqFood = player.a.totants
+		player.a.reqfood = reqFood
+		covLeafBits = player.a.processers.times(covLeafRatio)
+		player.a.convertedleafbits = covLeafBits
+        totAllo = player.a.collecters.add(player.a.processers)
+		player.a.unallocated = player.a.unallocated.sub(totAllo)
+		player.a.hungerdrain = drain
+		timeSpeed = timeSpeed.times(tmp.a.hungerSlowdown)
+	    timeSpeed = timeSpeed.times(diff)
+		drain = drain.div(100)
+		drain = drain.times(diff)
+		player.hunger = player.hunger.sub(drain)
+		player.a.rleaftime = player.a.rleaftime.sub(timeSpeed)
+		player.a.rconvtime = player.a.rconvtime.sub(timeSpeed)
+
+		if (player.a.rleaftime.lte(0)) {
+			player.a.rleaftime = leafTime
+			player.a.leafbits = player.a.leafbits.add(player.a.leafbitgain)
+	    }
+		if (player.a.rconvtime.lte(0)) {
+			player.a.rconvtime = processTime
+			if (player.a.leafbits.gte(player.a.convertedleafbits)) {
+				player.a.food = player.a.food.add(player.a.foodgain)
+				player.a.leafbits = player.a.leafbits.sub(player.a.convertedleafbits)
+			}
+		}
+	},
+	clickables: {
+		11: {
+			display(){ return "-1 Leaf Collecters" },
+		    canClick(){ return player.a.collecters.gt(0) },
+			onClick(){
+				player.a.collecters = player.a.collecters.sub(1)
+			},
+		},
+		12: {
+			display(){ return "Reset Leaf Collecters" },
+		    canClick(){ return true },
+			onClick(){
+				player.a.collecters = new Decimal(0)
+			},
+		},
+		13: {
+			display(){ return "+1 Leaf Collecters" },
+		    canClick(){ return player.a.unallocated.gt(0) },
+			onClick(){
+				player.a.collecters = player.a.collecters.add(1)
+			},
+		},
+		21: {
+			display(){ return "-1 Food Processers" },
+		    canClick(){ return player.a.processers.gt(0) },
+			onClick(){
+				player.a.processers = player.a.processers.sub(1)
+			},
+		},
+		22: {
+			display(){ return "Reset Food Processers" },
+		    canClick(){ return true },
+			onClick(){
+				player.a.processers = new Decimal(0)
+			},
+		},
+		23: {
+			display(){ return "+1 Food Processers" },
+		    canClick(){ return player.a.unallocated.gt(0) },
+			onClick(){
+				player.a.processers = player.a.processers.add(1)
+			},
+		},
+		101: {
+			display(){ return "Feed Ants. Requires " + format(player.a.reqfood) + " Food." },
+		    canClick(){ return player.a.food.gte(player.a.reqfood) },
+			onClick(){
+				player.hunger = new Decimal(1)
+				player.a.food = player.a.food.sub(player.a.reqfood)
+			},
+		},
+	},
 })
