@@ -36,7 +36,7 @@ addLayer("a", {
         return new Decimal(1)
     },
 	hungerSlowdown(){
-		return (new Decimal(2).times(player.hunger.min(0.5).max(0.1))).div(new Decimal(2).sub(player.hunger.ceil()))
+		return (new Decimal(2).times(player.hunger.min(0.5).max(0.1))).div(new Decimal(2).sub(player.hunger.min(0.1).times(10)))
 	},
     row: 0, // Row the layer is in on the tree (0 is the first row)
     layerShown(){return true},
