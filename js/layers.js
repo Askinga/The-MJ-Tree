@@ -45,7 +45,7 @@ addLayer("a", {
 			content: [
 				["display-text", "Here is the worker professions. Check the story if do not know what the two professions do!"],
 				"blank",
-				["display-text", function(){ return "You have " + format(player.a.totants) + "/" + format(player.a.unallocated) + " unallocated worker ants<br>Worker ant's hunger decreases by " + format(player.a.hungerdrain) + "% every second."}],
+				["display-text", function(){ return "You have " + format(player.a.unallocated) + "/" + format(player.a.totants) + " unallocated worker ants<br>Worker ant's hunger decreases by " + format(player.a.hungerdrain) + "% every second."}],
 				"blank",
 				["display-text", function(){ return "You have " + format(player.a.collecters) + " leaf collecter ants.<br>They are producing " + format(player.a.leafbitgain) + " leaf bits every " + format(player.a.leaftime) + " seconds."}],
 				["clickables", ["1"]],
