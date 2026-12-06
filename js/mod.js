@@ -54,7 +54,7 @@ function addedPlayerData() { return {
 var displayThings = [
 	() => "Worker Ants Hunger: "+format(player.hunger.times(100))+"%",
 	"<br>"
-	() => (player.hunger.lte(0.5)) ? "Hunger is slowing down ants to "+formatTime(tmp.a.hungerSlowdown)+"%!" : "",
+	() => (player.hunger.lte(0.5)) ? '<span style=\"color: rgb(255, 0, 0); text-shadow: rgb(255, 0, 0) 0px 0px 10px;\">Hunger is slowing down ants to '+format(tmp.a.hungerSlowdown)+'%!</span>' : "",
 ]
 
 // Determines when the game "ends"
