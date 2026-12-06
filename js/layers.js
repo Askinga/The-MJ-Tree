@@ -84,6 +84,8 @@ addLayer("a", {
 		let reqFood = new Decimal(1)
 
 		leafBitGain = leafBitGain.times(player.a.collecters)
+		player.a.leaftime = leafTime
+		player.a.converttime = processTime
         player.a.leafbitgain = leafBitGain
 		player.a.foodgain = foodGain
 		player.a.unallocated = player.a.totants
