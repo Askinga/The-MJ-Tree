@@ -25,6 +25,9 @@ addLayer("a", {
 		egg: new Decimal(0),
 		antgain: new Decimal(0),
     }},
+	tooltip(){
+		return "The Ant Colony"
+	},
     color: "#4997EB",
     requires: new Decimal("10"), // Can be a function that takes requirement increases into account
     resource: "ants", // Name of prestige currency
