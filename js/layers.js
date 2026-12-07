@@ -13,8 +13,8 @@ addLayer("a", {
 		foodgain: new Decimal(0),
 		leaftime: new Decimal(0),
 		converttime: new Decimal(0),
-		rleaftime: new Decimal(0),
-		rconvtime: new Decimal(0),
+		rleaftime: new Decimal(10),
+		rconvtime: new Decimal(60),
 		convertedleafbits: new Decimal(0),
 		leafbits: new Decimal(0),
 		food: new Decimal(0),
@@ -84,6 +84,7 @@ addLayer("a", {
 		let reqFood = new Decimal(1)
 
 		leafBitGain = leafBitGain.times(player.a.collecters)
+		foodGain = player.a.processers
 		player.a.leaftime = leafTime
 		player.a.converttime = processTime
         player.a.leafbitgain = leafBitGain
