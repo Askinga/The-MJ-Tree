@@ -82,7 +82,7 @@ addLayer("a", {
 			content: [
 				["display-text", "Welcome to the Hatchery! A new story has been unlocked."],
 				"blank",
-				["display-text", function(){ return "You gain " + format(player.a.antgain) + "ants when an egg hatches.<br>Eggs hatch every " + format(player.a.hatchtime) + " seconds.<br>Remaining Time: " + format(player.a.rhatch) + " seconds"}],
+				["display-text", function(){ return "You gain " + format(player.a.antgain) + " ants when an egg hatches.<br>Eggs hatch every " + format(player.a.hatchtime) + " seconds.<br>Remaining Time: " + format(player.a.rhatch) + " seconds"}],
 				"blank",
 				["clickables", ["20"]],
 			],
