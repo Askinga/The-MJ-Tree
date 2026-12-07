@@ -11,8 +11,8 @@ addLayer("a", {
 		hungerdrain: new Decimal(0),
 		leafbitgain: new Decimal(0),
 		foodgain: new Decimal(0),
-		leaftime: new Decimal(0),
-		converttime: new Decimal(0),
+		leaftime: new Decimal(10),
+		converttime: new Decimal(60),
 		rleaftime: new Decimal(10),
 		rconvtime: new Decimal(60),
 		convertedleafbits: new Decimal(0),
@@ -20,6 +20,10 @@ addLayer("a", {
 		food: new Decimal(0),
 		totants: new Decimal(1),
 		reqfood: new Decimal(0),
+		hatchtime: new Decimal(30),
+		rhatch: new Decimal(30),
+		egg: new Decimal(0),
+		antgain: new Decimal(0),
     }},
     color: "#4997EB",
     requires: new Decimal("10"), // Can be a function that takes requirement increases into account
@@ -70,11 +74,21 @@ addLayer("a", {
 				"upgrades",
 			],
 		},
+		"Hatchery": {
+			content: [
+				["display-text", "Welcome to the Hatchery! A new story has been unlocked."],
+				"blank",
+				["display-text", function(){ return "You gain " + format(player.a.antgain) + "ants when an egg hatches.<br>Eggs hatch every " + format(player.a.hatchtime) + " seconds.<br>Remaining Time: " + format(player.a.rhatch) + " seconds"}],
+				"blank",
+				["clickables", ["20"]],
+			],
+		},
 	},
 	update(diff) {
 		let drain = new Decimal(0.1)
 		let totAllo = new Decimal(0)
 		let leafTime = new Decimal(10)
+		let hatchTime = new Decimal(30)
 		let processTime = new Decimal(60)
 		let covLeafRatio = new Decimal(5)
 		let covLeafBits = new Decimal(0)
@@ -82,10 +96,15 @@ addLayer("a", {
 		let leafBitGain = new Decimal(1)
 		let foodGain = new Decimal(1)
 		let reqFood = new Decimal(1)
+		let antGain = new Decimal(1)
+		let realSpeed = new Decimal(1)
 
 		leafBitGain = leafBitGain.times(player.a.collecters)
+		player.a.antgain = antGain
+		player.points = player.a.totants
 		foodGain = player.a.processers
 		player.a.leaftime = leafTime
+		player.a.hatchtime = hatchTime 
 		player.a.converttime = processTime
         player.a.leafbitgain = leafBitGain
 		player.a.foodgain = foodGain
@@ -99,6 +118,7 @@ addLayer("a", {
 		player.a.hungerdrain = drain
 		timeSpeed = timeSpeed.times(tmp.a.hungerSlowdown)
 	    timeSpeed = timeSpeed.times(diff)
+		realSpeed = realSpeed.times(diff)
 		drain = drain.div(100)
 		drain = drain.times(diff)
 		if (player.a.unallocated.lt(0)) {
@@ -115,6 +135,9 @@ addLayer("a", {
 	    }
 		player.a.rleaftime = player.a.rleaftime.sub(timeSpeed)
 		player.a.rconvtime = player.a.rconvtime.sub(timeSpeed)
+		if (player.a.egg.gt(0)) {
+			player.a.rconvtime = player.a.rconvtime.sub(realSpeed)
+		}
 
 		if (player.a.rleaftime.lte(0)) {
 			player.a.rleaftime = leafTime
@@ -126,6 +149,11 @@ addLayer("a", {
 				player.a.food = player.a.food.add(player.a.foodgain)
 				player.a.leafbits = player.a.leafbits.sub(player.a.convertedleafbits)
 			}
+		}
+		if (player.a.rhatch.lte(0)) {
+			player.a.rhatch = hatchTime
+			player.a.totants = player.a.totants.add(player.a.antgain)
+			player.a.egg = new Decimal(0)
 		}
 	},
 	clickables: {
@@ -178,6 +206,25 @@ addLayer("a", {
 				player.hunger = new Decimal(1)
 				player.a.food = player.a.food.sub(player.a.reqfood)
 			},
+		},
+		201: {
+			display(){ return "Lay an Egg" },
+		    canClick(){ return (player.a.egg.lte(0) && (player.a.leafbits.gte(5) && player.a.food.gte(1)) },
+			onClick(){
+				player.a.egg = new Decimal(1)
+				player.a.leafbits = player.a.leafbits.sub(5)
+				player.a.food = player.a.food.sub(1)
+			},
+		},
+	},
+	upgrades: {
+		11: {
+			title: "Hatchery",
+			description: "Unlock the Hatchery",
+			cost: new Decimal(3),
+			currencyDisplayName: "Leaf Bits",
+			currencyInternalName: "leafbits",
+			currencyLayer: "a"
 		},
 	},
 })
