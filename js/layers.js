@@ -140,7 +140,7 @@ addLayer("a", {
 		player.a.rleaftime = player.a.rleaftime.sub(timeSpeed)
 		player.a.rconvtime = player.a.rconvtime.sub(timeSpeed)
 		if (player.a.egg.gt(0)) {
-			player.a.rconvtime = player.a.rconvtime.sub(realSpeed)
+			player.a.rhatch = player.a.rhatch.sub(realSpeed)
 		}
 
 		if (player.a.rleaftime.lte(0)) {
