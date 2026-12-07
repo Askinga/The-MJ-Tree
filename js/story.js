@@ -31,6 +31,8 @@ addLayer("S", {
           ["display-text", "Welcome to the Story layer. New stories unlock when you progress further."],
           "blank",
 		  ["infobox", "story1"],
+		  "blank",
+		  ["infobox", "story2"],
         ],
       },
     },
@@ -39,5 +41,9 @@ addLayer("S", {
             title: "The Premise",
             body() { return "You start as a lonley queen ant in her colony. Then you unexpectedly gave birth to a worker ant. You eventually find out a tab to allocate that worker ant. Leaf Collectors collect leaf bits from leaves outside the colony. Food Processors turn those leaf bits into food to feed your ants. What will you allocate it to? You choose." },
         },
+		story2: {
+			title: "The Hatchery",
+			body() { return "You came across a new room in your colony. It looks like a hatchery room. In here, you can give birth to new ants! However, it costs 5 leaf bits and 1 food to lay an egg. And the feeding requirement for ants increases, overall making it harder to maintain a good hunger. What will you do now?" },
+		},
     }, 
 })
