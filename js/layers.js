@@ -212,7 +212,7 @@ addLayer("a", {
 		},
 		201: {
 			display(){ return "Lay an Egg" },
-		    canClick(){ return (player.a.egg.lte(0) && (player.a.leafbits.gte(5) && player.a.food.gte(1)) },
+		    canClick(){ return (player.a.egg.lte(0) && (player.a.leafbits.gte(5) && player.a.food.gte(1))) },
 			onClick(){
 				player.a.egg = new Decimal(1)
 				player.a.leafbits = player.a.leafbits.sub(5)
