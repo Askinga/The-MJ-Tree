@@ -44,6 +44,7 @@ addLayer("S", {
 		story2: {
 			title: "The Hatchery",
 			body() { return "You came across a new room in your colony. It looks like a hatchery room. In here, you can give birth to new ants! However, it costs 5 leaf bits and 1 food to lay an egg. And the feeding requirement for ants increases, overall making it harder to maintain a good hunger. What will you do now?" },
+			unlocked(){ return hasUpgrade("a", 11) },
 		},
     }, 
 })
