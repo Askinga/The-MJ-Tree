@@ -78,6 +78,7 @@ addLayer("a", {
 			],
 		},
 		"Hatchery": {
+			unlocked(){ return hasUpgrade('a', 11) },
 			content: [
 				["display-text", "Welcome to the Hatchery! A new story has been unlocked."],
 				"blank",
@@ -211,7 +212,7 @@ addLayer("a", {
 			},
 		},
 		201: {
-			display(){ return "Lay an Egg" },
+			display(){ return "Lay an Egg. Requires 5 leaf bits and 1 food" },
 		    canClick(){ return (player.a.egg.lte(0) && (player.a.leafbits.gte(5) && player.a.food.gte(1))) },
 			onClick(){
 				player.a.egg = new Decimal(1)
