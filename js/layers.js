@@ -24,6 +24,7 @@ addLayer("a", {
 		rhatch: new Decimal(30),
 		egg: new Decimal(0),
 		antgain: new Decimal(0),
+		foodbits: new Decimal(0),
     }},
 	tooltip(){
 		return "The Ant Colony"
@@ -63,6 +64,7 @@ addLayer("a", {
 				["clickables", ["10"]],
 				"blank",
 			    ["display-text", function(){ return 'You have <span style=\"color: rgb(171, 247, 139); text-shadow: rgb(171, 247, 139) 0px 0px 10px;"><h3>' + format(player.a.leafbits) + '</h3></span> leaf bits<br>You have <span style=\"color: rgb(255, 202, 117); text-shadow: rgb(255, 202, 117)"><h3>' + format(player.a.food) + '</h3></span> food'}],
+				["display-text", function(){ if(hasUpgrade('a', 15)) return '<br>You have <span style=\"color: rgb(207, 148, 97); text-shadow: rgb(207, 148, 97) 0px 0px 10px;"><h3>' + format(player.a.foodbits) + '</h3></span> food bits' }],
 				"blank",
 				["display-text", function(){ return "Leaf Collecters collect in " + format(player.a.rleaftime) + " seconds<br>Food Processers process in " + format(player.a.rconvtime) + " seconds"}],
 			],
@@ -72,6 +74,7 @@ addLayer("a", {
 				["display-text", "Welcome to the Upgrades tab! In here, you can view your current resources and buy upgrades."],
 				"blank",
 				["display-text", function(){ return 'You have <span style=\"color: rgb(171, 247, 139); text-shadow: rgb(171, 247, 139) 0px 0px 10px;"><h3>' + format(player.a.leafbits) + '</h3></span> leaf bits<br>You have <span style=\"color: rgb(255, 202, 117); text-shadow: rgb(255, 202, 117)"><h3>' + format(player.a.food) + '</h3></span> food'}],
+				["display-text", function(){ if(hasUpgrade('a', 15)) return '<br>You have <span style=\"color: rgb(207, 148, 97); text-shadow: rgb(207, 148, 97) 0px 0px 10px;"><h3>' + format(player.a.foodbits) + '</h3></span> food bits' }],
 				"blank",
 				["display-text", function(){ return "Leaf Collecters collect in " + format(player.a.rleaftime) + " seconds<br>Food Processers process in " + format(player.a.rconvtime) + " seconds"}],
 				"upgrades",
@@ -213,6 +216,9 @@ addLayer("a", {
 			onClick(){
 				player.hunger = new Decimal(1)
 				player.a.food = player.a.food.sub(player.a.reqfood)
+				if (hasUpgrade('a', 15)) {
+					player.a.foodbits = player.a.foodbits.add(player.a.reqfood)
+				}
 			},
 		},
 		201: {
@@ -259,6 +265,15 @@ addLayer("a", {
 			unlocked(){ return hasUpgrade('a', 13) },
 			currencyDisplayName: "Food",
 			currencyInternalName: "food",
+			currencyLayer: "a"
+		},
+		15: {
+			title: "Feeding is useful!",
+			description: "Unlock Food Bits. Gain them by feeding ants.",
+			cost: new Decimal(80),
+			unlocked(){ return hasUpgrade('a', 14) },
+			currencyDisplayName: "Leaf Bits",
+			currencyInternalName: "leafbits",
 			currencyLayer: "a"
 		},
 	},
