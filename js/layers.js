@@ -103,6 +103,8 @@ addLayer("a", {
 		let antGain = new Decimal(1)
 		let realSpeed = new Decimal(1)
 
+        if (hasUpgrade('a', 12)) leafTime = leafTime.sub(1)
+		
 		leafBitGain = leafBitGain.times(player.a.collecters)
 		player.a.antgain = antGain
 		player.points = player.a.totants
