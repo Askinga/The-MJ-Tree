@@ -62,7 +62,7 @@ addLayer("a", {
 				"blank",
 				["clickables", ["10"]],
 				"blank",
-			    ["display-text", function(){ return "You have " + format(player.a.leafbits) + " leaf bits<br>You have " + format(player.a.food) + " food"}],
+			    ["display-text", function(){ return 'You have <span style=\"color: rgb(171, 247, 139); text-shadow: rgb(171, 247, 139) 0px 0px 10px;"><h3>' + format(player.a.leafbits) + '</h3></span> leaf bits<br>You have <span style=\"color: rgb(255, 202, 117); text-shadow: rgb(255, 202, 117)"><h3>' + format(player.a.food) + '</h3></span> food'}],
 				"blank",
 				["display-text", function(){ return "Leaf Collecters collect in " + format(player.a.rleaftime) + " seconds<br>Food Processers process in " + format(player.a.rconvtime) + " seconds"}],
 			],
@@ -71,7 +71,7 @@ addLayer("a", {
 			content: [
 				["display-text", "Welcome to the Upgrades tab! In here, you can view your current resources and buy upgrades."],
 				"blank",
-				["display-text", function(){ return 'You have <h3><span style=\"rgb: (171, 247, 139); text-shadow: (171, 247, 139) 0px 0px 10px">' + format(player.a.leafbits) + "</span></h3> leaf bits<br>You have " + format(player.a.food) + " food"}],
+				["display-text", function(){ return 'You have <span style=\"color: rgb(171, 247, 139); text-shadow: rgb(171, 247, 139) 0px 0px 10px;"><h3>' + format(player.a.leafbits) + '</h3></span> leaf bits<br>You have <span style=\"color: rgb(255, 202, 117); text-shadow: rgb(255, 202, 117)"><h3>' + format(player.a.food) + '</h3></span> food'}],
 				"blank",
 				["display-text", function(){ return "Leaf Collecters collect in " + format(player.a.rleaftime) + " seconds<br>Food Processers process in " + format(player.a.rconvtime) + " seconds"}],
 				"upgrades",
@@ -228,6 +228,15 @@ addLayer("a", {
 			cost: new Decimal(3),
 			currencyDisplayName: "Leaf Bits",
 			currencyInternalName: "leafbits",
+			currencyLayer: "a"
+		},
+		12: {
+			title: "Faster Collecting",
+			description: "Collect cooldown -1s.",
+			cost: new Decimal(2),
+			unlocked(){ return hasUpgrade('a', 11) },
+			currencyDisplayName: "Food",
+			currencyInternalName: "food",
 			currencyLayer: "a"
 		},
 	},
