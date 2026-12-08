@@ -283,7 +283,7 @@ addLayer("a", {
 			cost: new Decimal(15),
 			unlocked(){ return hasUpgrade('a', 15) },
 			currencyDisplayName: "Food Bits",
-			currencyInternalName: "food bits",
+			currencyInternalName: "foodbits",
 			currencyLayer: "a"
 		},
 	},
