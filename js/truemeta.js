@@ -149,6 +149,7 @@ addLayer("tm", {
 	tm18Base(){
 		let base = new Decimal(2)
 		if (hasUpgrade('tm', 164)) base = base.add(0.1)
+		if (hasUpgrade('tm', 191)) base = base.add(upgradeEffect('tm', 191))
 		return base
 	},
 	Tsinf(){
@@ -824,6 +825,17 @@ addLayer("tm", {
 			description: "Unlock a new upgrade at row 1. x222 Tsi.",
 			cost: new Decimal("ee21"),
 			unlocked(){ return (hasUpgrade('tm', 185)) },
+			currencyDisplayName: "True Meta Power",
+			currencyInternalName: "tmPow",
+			currencyLayer: "tm",
+		},
+		191: {
+			title: "TM Upg 26",
+			description: "TM Upg 18 is improved based on True Meta Boostey levels.",
+			cost: new Decimal("e7.5e26"),
+			unlocked(){ return (hasUpgrade('tm', 92)) },
+			effect(){ return player.tm.pot1lv.div(50) },
+			effectDisplay(){ return "+"+format(upgradeEffect('tm', 191)) },
 			currencyDisplayName: "True Meta Power",
 			currencyInternalName: "tmPow",
 			currencyLayer: "tm",
