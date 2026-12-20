@@ -830,7 +830,7 @@ addLayer("tm", {
 			currencyLayer: "tm",
 		},
 		191: {
-			title: "TM Upg 26",
+			title: "TM Upg 27",
 			description: "TM Upg 18 is improved based on True Meta Boostey levels.",
 			cost: new Decimal("e7.5e26"),
 			unlocked(){ return (hasUpgrade('tm', 92)) },
