@@ -113,6 +113,7 @@ addLayer("a", {
 		if (hasUpgrade('a', 22)) leafBitGain = leafBitGain.times(2)
 		if (hasUpgrade('a', 23)) hatchTime = hatchTime.sub(5)
 		if (hasUpgrade('a', 24)) processTime = processTime.sub(8)
+		if (hasUpgrade('a', 25)) antGain = antGain.times(2)
 		
 		leafBitGain = leafBitGain.times(player.a.collecters)
 		player.a.antgain = antGain
@@ -314,6 +315,15 @@ addLayer("a", {
 			unlocked(){ return hasUpgrade('a', 23) },
 			currencyDisplayName: "Food",
 			currencyInternalName: "food",
+			currencyLayer: "a"
+		},
+		25: {
+			title: "Twins",
+			description: "Eggs now hatch 2 ants at once.",
+			cost: new Decimal(500),
+			unlocked(){ return hasUpgrade('a', 24) },
+			currencyDisplayName: "Leaf Bits",
+			currencyInternalName: "leafbits",
 			currencyLayer: "a"
 		},
 	},
