@@ -16,6 +16,9 @@ addLayer("limit", {
 		minL: new Decimal(0),
     }},
 	automate(){
+		if ((hasUpgrade('tm', 192) && player.limit.points.lt("ee100")) && player.limit.points.gt("ee100")) {
+			player.limit.points = new Decimal("ee100")
+		}
 		if (hasUpgrade('tm', 11)) {
 		    if (canBuyBuyable("limit", 11)) setBuyableAmount("limit", 11, player.limit.points.max(2).div(2500).log(2).sub(1).root(1).floor().add(1))
 		}
@@ -23,6 +26,7 @@ addLayer("limit", {
 			player.limit.power = new Decimal(player.limit.upgrades.length).add(tmp.limit.extra)
 		}
 	},
+	canReset(){ return player.limit.points.lt("ee100") }
  	softcap(){ 
 		return new Decimal("e250") 
 	},
@@ -116,12 +120,17 @@ addLayer("limit", {
 		}
 	},
 	LIMIT(){
+		if (!hasUpgrade("tm", 192)) {
 		if (player.limit.power.gte(30)) {
 		    return new Decimal("ee200000").pow(new Decimal(12).pow(player.limit.power.times(124.8731).pow(new Decimal(1.87921).add(player.limit.power.sub(29).div(94.2847)))))
 		}
 		else {
 			return new Decimal("ee200000").pow(new Decimal(12).pow(player.limit.power.times(124.8731).pow(1.87921)))
 		}
+		}
+		if (hasUpgrade('tm', 192)) {
+			return new Decimal("10^^e308")
+		},
 	},
 	extra(){
 		let extra = new Decimal(0)
@@ -180,7 +189,8 @@ addLayer("limit", {
 			content: [
 				"main-display",
 				"blank",
-				["display-text", function(){ return "<h1>" + format(tmp.limit.LIMIT) + "</h1><br>You have reached the limit " + format(player.limit.l) + " times, boosting Log milestone 1 time and Power Rune reset time by x" + format(tmp.limit.limitBoost) + "<br>Limit Points has a big softcap at e250."}],
+				["display-text", function(){ return "<h1>" + format(tmp.limit.LIMIT) + "</h1><br>You have reached the limit " + format(player.limit.l) + " times, boosting Log milestone 1 time and Power Rune reset time by x" + format(tmp.limit.limitBoost) + "<br>Limit Points has a big softcap at e250." }],
+				["display-text", function(){ if (hasUpgrade('tm', 192)) return "THE LIMIT HAS BEEN BROKEN!"]
 				"blank",
 				["bar", "LIMIT"],
 				"resource-display",
