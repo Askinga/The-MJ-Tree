@@ -37,7 +37,7 @@ function getStartPoints(){
 
 // Determines if it should show points/sec
 function canGenPoints(){
-	return (player.d.started.gte(1) && !player.points.gte(tmp.limit.LIMIT))
+	return (player.d.started.gte(1) && (!player.points.gte(tmp.limit.LIMIT) || hasUpgrade('tm', 192)))
 }
 
 // Calculate points/sec!
@@ -104,7 +104,7 @@ function getPointGen() {
 }
 
 function setPointstoLimit() {
-	if(player.points.gte(tmp.limit.LIMIT)) {
+	if(player.points.gte(tmp.limit.LIMIT) && !hasUpgrade('tm', 192)) {
 		player.points = tmp.limit.LIMIT
 	}
 }
