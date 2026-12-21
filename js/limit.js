@@ -16,7 +16,7 @@ addLayer("limit", {
 		minL: new Decimal(0),
     }},
 	automate(){
-		if ((hasUpgrade('tm', 192) && player.limit.points.lt("ee100")) && player.limit.points.gt("ee100")) {
+		if ((hasUpgrade('tm', 192) && player.limit.points.lt("ee100")) || player.limit.points.gt("ee100")) {
 			player.limit.points = new Decimal("ee100")
 		}
 		if (hasUpgrade('tm', 11)) {
