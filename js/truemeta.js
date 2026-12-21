@@ -840,6 +840,15 @@ addLayer("tm", {
 			currencyInternalName: "tmPow",
 			currencyLayer: "tm",
 		},
+		192: {
+			title: "TM Upg 28",
+			description: "Break the Limit. Cap Limit Points at e1e100 and x1000 Tsi.",
+			cost: new Decimal("ee28"),
+			unlocked(){ return (hasUpgrade('tm', 191)) },
+			currencyDisplayName: "True Meta Power",
+			currencyInternalName: "tmPow",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -891,6 +900,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 184)) Tsi = Tsi.times(88)
 		if (hasUpgrade('tm', 186)) Tsi = Tsi.times(222)
 		if (hasUpgrade('tm', 12)) Tsi = Tsi.times(1000)
+		if (hasUpgrade('tm', 192)) Tsi = Tsi.times(1000)
 		Ts = Ts.times(tmp.tm.TsBase)
 		Ts = Ts.times(buyableEffect('tm', 11))
 		Tsi = Tsi.times(buyableEffect('tm', 21))
