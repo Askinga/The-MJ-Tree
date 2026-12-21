@@ -554,7 +554,7 @@ addLayer("limit", {
     },
     },
 	update(diff) {
-		if (player.points.gte(tmp.limit.LIMIT)) {
+		if (player.points.gte(tmp.limit.LIMIT) && !hasUpgrade('tm', 192)) {
 			player.points = tmp.limit.LIMIT
 		}
 	    player.limit.allocate = tmp.limit.alloCate
