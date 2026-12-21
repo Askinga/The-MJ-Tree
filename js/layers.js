@@ -111,6 +111,7 @@ addLayer("a", {
 		if (hasUpgrade('a', 14)) processTime = processTime.sub(7)
 		if (hasUpgrade('a', 21)) leafTime = leafTime.sub(1)
 		if (hasUpgrade('a', 22)) leafBitGain = leafBitGain.times(2)
+		if (hasUpgrade('a', 23)) hatchTime = hatchTime.sub(5)
 		
 		leafBitGain = leafBitGain.times(player.a.collecters)
 		player.a.antgain = antGain
@@ -294,6 +295,15 @@ addLayer("a", {
 			unlocked(){ return hasUpgrade('a', 21) },
 			currencyDisplayName: "Food Bits",
 			currencyInternalName: "foodbits",
+			currencyLayer: "a"
+		},
+		23: {
+			title: "Faster Hatching 2",
+			description: "Hatching cooldown -5s.",
+			cost: new Decimal(300),
+			unlocked(){ return hasUpgrade('a', 22) },
+			currencyDisplayName: "Leaf Bits",
+			currencyInternalName: "leafbits",
 			currencyLayer: "a"
 		},
 	},
