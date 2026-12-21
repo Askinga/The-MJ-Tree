@@ -26,7 +26,7 @@ addLayer("limit", {
 			player.limit.power = new Decimal(player.limit.upgrades.length).add(tmp.limit.extra)
 		}
 	},
-	canReset(){ return player.limit.points.lt("ee100") }
+	canReset(){ return player.limit.points.lt("ee100") },
  	softcap(){ 
 		return new Decimal("e250") 
 	},
