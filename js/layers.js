@@ -110,6 +110,7 @@ addLayer("a", {
 		if (hasUpgrade('a', 13)) hatchTime = hatchTime.sub(5)
 		if (hasUpgrade('a', 14)) processTime = processTime.sub(7)
 		if (hasUpgrade('a', 21)) leafTime = leafTime.sub(1)
+		if (hasUpgrade('a', 22)) leafBitGain = leafBitGain.times(2)
 		
 		leafBitGain = leafBitGain.times(player.a.collecters)
 		player.a.antgain = antGain
@@ -282,6 +283,15 @@ addLayer("a", {
 			description: "Collect cooldown -1s.",
 			cost: new Decimal(15),
 			unlocked(){ return hasUpgrade('a', 15) },
+			currencyDisplayName: "Food Bits",
+			currencyInternalName: "foodbits",
+			currencyLayer: "a"
+		},
+		22: {
+			title: "Collecting in bulk",
+			description: "Leaf Collecters now collect 2 leaf bits at a time.",
+			cost: new Decimal(30),
+			unlocked(){ return hasUpgrade('a', 21) },
 			currencyDisplayName: "Food Bits",
 			currencyInternalName: "foodbits",
 			currencyLayer: "a"
