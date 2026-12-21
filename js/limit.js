@@ -185,7 +185,7 @@ addLayer("limit", {
 				"main-display",
 				"blank",
 				["display-text", function(){ return "<h1>" + format(tmp.limit.LIMIT) + "</h1><br>You have reached the limit " + format(player.limit.l) + " times, boosting Log milestone 1 time and Power Rune reset time by x" + format(tmp.limit.limitBoost) + "<br>Limit Points has a big softcap at e250." }],
-				["display-text", function(){ if (hasUpgrade('tm', 192)) return "THE LIMIT HAS BEEN BROKEN!" }],
+				["display-text", function(){ if (hasUpgrade('tm', 192)) return "<br><h3>THE LIMIT HAS BEEN BROKEN!</h3>" }],
 				"blank",
 				["bar", "LIMIT"],
 				"resource-display",
