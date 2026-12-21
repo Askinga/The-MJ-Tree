@@ -38,7 +38,7 @@ addLayer("limit", {
 	},
 	passiveGeneration(){
 		let p = new Decimal(0)
-		if (hasUpgrade('sl', 22) || hasUpgrade('tm', 43)) p = p.add(0.01)
+		if ((hasUpgrade('sl', 22) || hasUpgrade('tm', 43)) && !player.limit.points.gte("ee100")) p = p.add(0.01)
 		if (hasUpgrade('water', 31)) p = p.times(100)
 		return p
 	},
@@ -130,7 +130,7 @@ addLayer("limit", {
 		}
 		if (hasUpgrade('tm', 192)) {
 			return new Decimal("10^^e308")
-		},
+		}
 	},
 	extra(){
 		let extra = new Decimal(0)
