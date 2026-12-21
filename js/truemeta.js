@@ -156,7 +156,9 @@ addLayer("tm", {
 		return player.tm.Ts.add(1).log(2).div(1024).floor()
 	},
 	Tsinfeff(){
-		return new Decimal(10).pow(player.tm.Tsinf)
+		let base = new Decimal(10)
+		if (hasUpgrade('tm', 193)) base = base.add(5)
+		return new Decimal(base).pow(player.tm.Tsinf)
 	},
 	pot1(){
 		return new Decimal(1.1).pow(player.tm.pot1lv)
@@ -845,6 +847,15 @@ addLayer("tm", {
 			description: "Break the Limit. Cap Limit Points at e1e100 and x1000 Tsi.",
 			cost: new Decimal("ee28"),
 			unlocked(){ return (hasUpgrade('tm', 191)) },
+			currencyDisplayName: "True Meta Power",
+			currencyInternalName: "tmPow",
+			currencyLayer: "tm",
+		},
+		193: {
+			title: "TM Upg 29",
+			description: "Improve the Ts Infinity formula.",
+			cost: new Decimal("ee29"),
+			unlocked(){ return (hasUpgrade('tm', 192)) },
 			currencyDisplayName: "True Meta Power",
 			currencyInternalName: "tmPow",
 			currencyLayer: "tm",
