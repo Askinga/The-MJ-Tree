@@ -22,15 +22,15 @@ addLayer("tm", {
 		Tsi: new Decimal(0),
 		TsiG: new Decimal(0),
 		Tsinf: new Decimal(0),
-		pot1req: new Decimal(0),
+		pot1req: new Decimal(10),
 		pot1time: new Decimal(0),
-		pot1tm: new Decimal(0),
-		pot1ts: new Decimal(0),
+		pot1tm: new Decimal("e13"),
+		pot1ts: new Decimal("e750"),
 		pot1lv: new Decimal(0),
-		pot2req: new Decimal(0),
+		pot2req: new Decimal("e9"),
 		pot2time: new Decimal(0),
-		pot2tm: new Decimal(0),
-		pot2ts: new Decimal(0),
+		pot2tm: new Decimal("e40"),
+		pot2ts: new Decimal("e7000"),
 		pot2lv: new Decimal(0),
 		brewspeed: new Decimal(0),
     }},
@@ -170,7 +170,7 @@ addLayer("tm", {
 		return new Decimal(1.1).pow(player.tm.pot1lv)
 	},
 	pot2(){
-		return new Decimal(1).add(player.tm.pot2lv.sub(1).div(100))
+		return new Decimal(1).add(player.tm.pot2lv.div(100))
 	},
     row: 7, // Row the layer is in on the tree (0 is the first row)
     hotkeys: [
