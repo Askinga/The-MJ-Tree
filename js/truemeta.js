@@ -1067,8 +1067,8 @@ addLayer("tm", {
 			player.tm.tmpoints = player.tm.tmpoints.add(tmP.times(diff).times(PTMP))
 		}
 		if (hasUpgrade('tm', 204)) {
-			player.tm.STMP = player.tm.STMP.add((tmp.tm.MTMP).times(diff).times(PSTMP).times(player.tm.STMPch))
-			player.tm.MTMP = player.tm.MTMP.add(new Decimal(1).times(diff).times(PMTMP).times(player.tm.MTMPch))
+			player.tm.STMP = player.tm.STMP.add((tmp.tm.MTMP).times(diff).times(PSTMP).times(tmp.tm.STMPch))
+			player.tm.MTMP = player.tm.MTMP.add(new Decimal(1).times(diff).times(PMTMP).times(tmp.tm.MTMPch))
 		}
 		if (hasUpgrade('tm', 171)) {
 			player.tm.Tsinf = tmp.tm.Tsinf
