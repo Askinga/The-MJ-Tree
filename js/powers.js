@@ -260,6 +260,7 @@ addLayer("pr", {
 		if (hasUpgrade('limit', 23)) upg4 = upg4.times(upgradeEffect('limit', 23))
 		if (hasUpgrade('limit', 25)) upg4 = upg4.times(upgradeEffect('limit', 25))
 		if (hasUpgrade('limit', 31)) upg4 = upg4.times(upgradeEffect('limit', 31))
+		if (hasUpgrade('tm', 194)) upg4 = upg4.times(upgradeEffect('tm', 194))
 		
 		upg4 = upg4.times(diff)
 		player.pr.upg4 = player.pr.upg4.add(upg4)
