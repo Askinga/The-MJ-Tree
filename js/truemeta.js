@@ -27,6 +27,11 @@ addLayer("tm", {
 		pot1tm: new Decimal(0),
 		pot1ts: new Decimal(0),
 		pot1lv: new Decimal(0),
+		pot2req: new Decimal(0),
+		pot2time: new Decimal(0),
+		pot2tm: new Decimal(0),
+		pot2ts: new Decimal(0),
+		pot2lv: new Decimal(0),
 		brewspeed: new Decimal(0),
     }},
 	onPrestige(){
@@ -164,6 +169,9 @@ addLayer("tm", {
 	pot1(){
 		return new Decimal(1.1).pow(player.tm.pot1lv)
 	},
+	pot2(){
+		return player.tm.pot2lv.div(100)
+	},
     row: 7, // Row the layer is in on the tree (0 is the first row)
     hotkeys: [
         {key: "T", description: "Shift+T: Reset for True Meta Runes (Uni. 1)", onPress(){if (canReset(this.layer) && !(inChallenge('universes', 11))) doReset(this.layer)}},
@@ -254,19 +262,24 @@ addLayer("tm", {
 				"blank",
 				"resource-display",
 				"blank",
-				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "<h3>True Meta Boostey</h3>"}],
+				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "<h3>True Meta Boostey</h3>";
+										   else if(player.tm.pots == "Ts Powero") return "<h3>Ts Powero</h3>"}],
 				"blank",
-				["display-image", function(){if(player.tm.pots == "True Meta Boostey") return "https://raw.githubusercontent.com/Askinga/The-MJ-Tree/refs/heads/Prestige-what/assets/pot1.png"}],
+				["display-image", function(){if(player.tm.pots == "True Meta Boostey") return "https://raw.githubusercontent.com/Askinga/The-MJ-Tree/refs/heads/Prestige-what/assets/pot1.png";
+											else if(player.tm.pots == "Ts Powero") return "https://raw.githubusercontent.com/Askinga/The-MJ-Tree/refs/heads/Prestige-what/assets/pot2.png"}],
 				"blank",
-				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "Boosts True Meta Runes by x1.1 every time you level up this potion. Currently: x" + format(tmp.tm.pot1) }],
+				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "Boosts True Meta Runes by x1.1 every time you level up this potion. Currently: x" + format(tmp.tm.pot1);
+										   else if(player.tm.pots == "Ts Powero") return "Boosts Ts gain by +^0.01 (compounding) every time you level up this potion. Currently: x" + format(tmp.tm.pot2)}],
 				"blank",
-				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "Requirement: " + format(player.tm.pot1time) + "/" + format(player.tm.pot1req) + " brew time, " + format(player.tm.pot1tm) + " True Meta Runes, " + format(player.tm.pot1ts) + " Ts.<br>Level " + format(player.tm.pot1lv) }],
+				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "Requirement: " + format(player.tm.pot1time) + "/" + format(player.tm.pot1req) + " brew time, " + format(player.tm.pot1tm) + " True Meta Runes, " + format(player.tm.pot1ts) + " Ts.<br>Level " + format(player.tm.pot1lv);
+										   else if(player.tm.pots == "Ts Powero") return "Requirement: " + format(player.tm.pot2time) + "/" + format(player.tm.pot2req) + " brew time, " + format(player.tm.pot2tm) + " True Meta Runes, " + format(player.tm.pot2ts) + " Ts.<br>Level " + format(player.tm.pot2lv) }],}],
 				"blank",
 				["display-text", function(){ return "Brew Speed: " + format(player.tm.brewspeed) + "/sec<br>Select a potion:" }],
 				["drop-down", ["pots",function() {
 					let available = []
 					available.push("None")
 					available.push("True Meta Boostey")
+					if(hasUpgrade('tm', 201)) avalable.push("Ts Powero")
 					if(!hasUpgrade("tm",175)) available = []
 					return available
 				}
@@ -896,6 +909,15 @@ addLayer("tm", {
 			currencyInternalName: "Tsinf",
 			currencyLayer: "tm",
 		},
+		201: {
+			title: "TM Potions 1",
+			description: "Unlock a new potion.",
+			cost: new Decimal("e7000"),
+			unlocked(){ return (hasUpgrade('tm', 196)) },
+			currencyDisplayName: "Ts",
+			currencyInternalName: "Ts",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1018,14 +1040,31 @@ addLayer("tm", {
 			player.tm.pot1time = new Decimal(0)
 			player.tm.pot1lv = player.tm.pot1lv.add(1)
 		}
+		if (player.tm.pot2time.gte(player.tm.pot2req)) {
+			player.tm.pot2time = player.tm.pot2req
+		}
+		if ((player.tm.pots == "Ts Powero") && !(player.tm.pot2time.gte(player.tm.pot2req))) {
+			player.tm.pot2time = player.tm.pot2time.add(brewSpeed)
+		}
+		if ((player.tm.pot2time.gte(player.tm.pot2req)) && (player.tm.points.gte(player.tm.pot2tm)) && (player.tm.Ts.gte(player.tm.pot2ts))) {
+			player.tm.points = player.tm.points.sub(player.tm.pot2tm)
+			player.tm.Ts = player.tm.Ts.sub(player.tm.pot2ts)
+			player.tm.pot2time = new Decimal(0)
+			player.tm.pot2lv = player.tm.pot2lv.add(1)
+		}
 		if (hasUpgrade('tm', 175)) {
-			let timeReduxExp = new Decimal(1)
-			let tmReduxExp = new Decimal(1)
-			if (hasUpgrade('tm', 12)) timeReduxExp = timeReduxExp.add(0.1)
-			if (hasUpgrade('tm', 12)) tmReduxExp = tmReduxExp.add(0.1)
-			player.tm.pot1req = (new Decimal(1.2).add(player.tm.pot1lv.div(10)).pow(player.tm.pot1lv.div(timeReduxExp)).times(10))
-			player.tm.pot1tm = (new Decimal(2).add(player.tm.pot1lv.pow(1.2).div(10)).pow(player.tm.pot1lv.div(tmReduxExp).pow(1.1)).times("e13"))
+			let timeReduxExp1 = new Decimal(1)
+			let tmReduxExp1 = new Decimal(1)
+			let timeReduxExp2 = new Decimal(1)
+			let tmReduxExp2 = new Decimal(1)
+			if (hasUpgrade('tm', 12)) timeReduxExp1 = timeReduxExp1.add(0.1)
+			if (hasUpgrade('tm', 12)) tmReduxExp1 = tmReduxExp1.add(0.1)
+			player.tm.pot1req = (new Decimal(1.2).add(player.tm.pot1lv.div(10)).pow(player.tm.pot1lv.div(timeReduxExp1)).times(10))
+			player.tm.pot1tm = (new Decimal(2).add(player.tm.pot1lv.pow(1.2).div(10)).pow(player.tm.pot1lv.div(tmReduxExp1).pow(1.1)).times("e13"))
 			player.tm.pot1ts = (new Decimal("e50").times(player.tm.pot1lv.pow(10)).pow(player.tm.pot1lv.pow(1.15)).times("e750"))
+			player.tm.pot2req = (new Decimal(1.45).add(player.tm.pot2lv.div(9)).pow(player.tm.pot2lv.div(timeReduxExp2)).times("e9"))
+			player.tm.pot2tm = (new Decimal(3).add(player.tm.pot2lv.pow(1.3).div(10)).pow(player.tm.pot2lv.div(tmReduxExp2).pow(1.3)).times("e40"))
+			player.tm.pot2ts = (new Decimal("e1000").times(player.tm.pot2lv.pow(1000)).pow(player.tm.pot2lv.pow(1.25)).times("e7000"))
 		}
 	},
 	buyables: {
