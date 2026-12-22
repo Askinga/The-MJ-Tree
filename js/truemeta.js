@@ -150,6 +150,7 @@ addLayer("tm", {
 		let base = new Decimal(2)
 		if (hasUpgrade('tm', 164)) base = base.add(0.1)
 		if (hasUpgrade('tm', 191)) base = base.add(upgradeEffect('tm', 191))
+		if (hasUpgrade('tm', 196)) base = base.add(upgradeEffect('tm', 196))
 		return base
 	},
 	Tsinf(){
@@ -876,6 +877,21 @@ addLayer("tm", {
 			description: "Tsi is affected by TM Upg 26.",
 			cost: new Decimal("12"),
 			unlocked(){ return (hasUpgrade('tm', 194)) },
+			currencyDisplayName: "Ts Infinities",
+			currencyInternalName: "Tsinf",
+			currencyLayer: "tm",
+		},
+		196: {
+			title: "TM Upg 31",
+			description: "TM Upg 18 is improved based on Ts Infinities.",
+			cost: new Decimal("22"),
+			unlocked(){ return (hasUpgrade('tm', 195)) },
+			effect(){ return player.tm.Tsinf.div(50).min(1) },
+			effectDisplay(){
+				let s = ""
+				if (upgradeEffect('tm', 196).gte(1)) s = " (Capped)"
+				return "+"+format(upgradeEffect('tm', 196)) + s
+			},
 			currencyDisplayName: "Ts Infinities",
 			currencyInternalName: "Tsinf",
 			currencyLayer: "tm",
