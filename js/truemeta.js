@@ -233,7 +233,7 @@ addLayer("tm", {
 				["display-text", function(){ if (hasUpgrade('tm', 141)) return "You have " + format(player.tm.MTMP) + " Mega True Meta Points, boosting Super True Meta Points by x" + format(tmp.tm.MTMP) + "<br>You have a " + format(tmp.tm.MTMPch.times(100)) + "% chance of getting a Mega True Meta Point every time you get a Super True Meta Point."}],
 				"blank",
 				"resource-display",
-				["clickables", ["1", "2"]]
+				["clickables", ["1", "2"]],
 				"blank",
 				"upgrades",
 			],
