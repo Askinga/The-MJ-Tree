@@ -260,7 +260,7 @@ addLayer("tm", {
 				"blank",
 				["display-text", function(){ if (hasUpgrade('tm', 152)) return "You have " + format(player.tm.Tsi) + " Tsi (" + format(player.tm.TsiG) + "/sec), which is boosting TM Upg 11 by ^" + format(tmp.tm.Tsi) }],
 				"blank",
-				["display-text", function(){ if (hasUpgrade('tm', 205)) return "You have " + format(player.tm.Tse) + " Tse (" + format(player.tm.TseG) + "/sec), which is boosting Tsi gain by ^" + formatSmall(tmp.tm.Tse) }],
+				["display-text", function(){ if (hasUpgrade('tm', 205)) return "You have " + format(player.tm.Tse) + " Tse (" + format(player.tm.TseG) + "/sec), which is boosting Tsi gain by ^" + format(tmp.tm.Tse) }],
 				"blank",
 				"resource-display",
 				"buyables",
