@@ -886,7 +886,7 @@ addLayer("tm", {
 			description: "TM Upg 18 is improved based on Ts Infinities.",
 			cost: new Decimal("22"),
 			unlocked(){ return (hasUpgrade('tm', 195)) },
-			effect(){ return player.tm.Tsinf.div(50).min(1) },
+			effect(){ return player.tm.Tsinf.div(100).min(1) },
 			effectDisplay(){
 				let s = ""
 				if (upgradeEffect('tm', 196).gte(1)) s = " (Capped)"
