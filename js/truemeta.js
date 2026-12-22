@@ -871,6 +871,15 @@ addLayer("tm", {
 			currencyInternalName: "tmPow",
 			currencyLayer: "tm",
 		},
+		195: {
+			title: "TM Super Upg 8",
+			description: "Tsi is affected by TM Upg 26.",
+			cost: new Decimal("12"),
+			unlocked(){ return (hasUpgrade('tm', 194)) },
+			currencyDisplayName: "Ts Infinities",
+			currencyInternalName: "Tsinf",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -951,6 +960,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 182)) Tspow = Tspow.times(upgradeEffect('tm', 182))
 		if (hasUpgrade('tm', 163)) Tsipow = Tsipow.add(0.3)
 		if (hasUpgrade('tm', 171)) Tsipow = Tsipow.times(1.1)
+		if (hasUpgrade('tm', 195)) Tsipow = Tsipow.times(upgradeEffect('tm', 92))
 		Ts = Ts.pow(Tspow)
 		Tsi = Tsi.pow(Tsipow)
 		if (hasUpgrade('tm', 182)) brewSpeed = brewSpeed.times(10)
