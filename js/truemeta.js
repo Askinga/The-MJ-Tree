@@ -995,7 +995,7 @@ addLayer("tm", {
 			currencyLayer: "tm",
 		},
 		213: {
-			title: "TM Upg 36",
+			title: "TM Super Upg 8",
 			description: "Tse boosts brew speed and Tsi.",
 			cost: new Decimal("50"),
 			unlocked(){ return (hasUpgrade('tm', 212)) },
