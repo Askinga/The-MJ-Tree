@@ -271,8 +271,8 @@ addLayer("tm", {
 				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "Boosts True Meta Runes by x1.1 every time you level up this potion. Currently: x" + format(tmp.tm.pot1);
 										   else if(player.tm.pots == "Ts Powero") return "Boosts Ts gain by +^0.01 (compounding) every time you level up this potion. Currently: ^" + format(tmp.tm.pot2)}],
 				"blank",
-				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "Requirement: " + format(player.tm.pot1time) + "/" + format(player.tm.pot1req) + " brew time, " + format(player.tm.pot1tm) + " True Meta Runes, " + format(player.tm.pot1ts) + " Ts.<br>Level " + format(player.tm.pot1lv);
-										   else if(player.tm.pots == "Ts Powero") return "Requirement: " + format(player.tm.pot2time) + "/" + format(player.tm.pot2req) + " brew time, " + format(player.tm.pot2tm) + " True Meta Runes, " + format(player.tm.pot2ts) + " Ts.<br>Level " + format(player.tm.pot2lv) }],
+				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "Requirement: " + format(player.tm.pot1time) + "/" + format(player.tm.pot1req) + " brew time, " + format(player.tm.points) + "/" +  format(player.tm.pot1tm) + " True Meta Runes, " + format(player.tm.Ts) + "/" + format(player.tm.pot1ts) + " Ts.<br>Level " + format(player.tm.pot1lv);
+										   else if(player.tm.pots == "Ts Powero") return "Requirement: " + format(player.tm.pot2time) + "/" + format(player.tm.pot2req) + " brew time, " + format(player.tm.points) + "/" + format(player.tm.pot2tm) + " True Meta Runes, " + format(player.tm.Ts) + "/" + format(player.tm.pot2ts) + " Ts.<br>Level " + format(player.tm.pot2lv) }],
 				"blank",
 				["display-text", function(){ return "Brew Speed: " + format(player.tm.brewspeed) + "/sec<br>Select a potion:" }],
 				["drop-down", ["pots",function() {
@@ -918,6 +918,17 @@ addLayer("tm", {
 			currencyInternalName: "Ts",
 			currencyLayer: "tm",
 		},
+		202: {
+			title: "TM Upg 32",
+			description: "Ts boosts brew speed.",
+			cost: new Decimal("e7100"),
+			unlocked(){ return (hasUpgrade('tm', 201)) },
+			effect(){ return player.tm.Ts.add(1).log10().pow(0.5) },
+			effectDisplay(){ return "x"+format(upgradeEffect('tm', 202)) },
+			currencyDisplayName: "Ts",
+			currencyInternalName: "Ts",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1005,6 +1016,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 182)) brewSpeed = brewSpeed.times(10)
 		if (hasUpgrade('tm', 184)) brewSpeed = brewSpeed.times(8)
 		if (hasUpgrade('tm', 185)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 185))
+		if (hasUpgrade('tm', 202)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 202))
 		if (hasUpgrade('tm', 92)) brewSpeed = brewSpeed.pow(upgradeEffect('tm', 92))
 		
 		player.tm.tmpointGain = tmP
