@@ -35,6 +35,7 @@ addLayer("tm", {
 		pot2ts: new Decimal("e7000"),
 		pot2lv: new Decimal(0),
 		brewspeed: new Decimal(0),
+		Tspp: new Decimal(0),
     }},
 	onPrestige(){
 	    player.tm.tmpoints = player.tm.tmpoints.add(player.tm.tmpointGain)
@@ -190,6 +191,9 @@ addLayer("tm", {
 	pot2(){
 		return new Decimal(1).add(player.tm.pot2lv.div(100))
 	},
+	prestigeGain(){
+		return player.tm.Ts.add(1).div("2^102400").pow(0.001)
+	},
     row: 7, // Row the layer is in on the tree (0 is the first row)
     hotkeys: [
         {key: "T", description: "Shift+T: Reset for True Meta Runes (Uni. 1)", onPress(){if (canReset(this.layer) && !(inChallenge('universes', 11))) doReset(this.layer)}},
@@ -262,6 +266,9 @@ addLayer("tm", {
 			content: [
 				"main-display",
 				"prestige-button",
+				"blank",
+				["clickables", ["10"]],
+				"blank",
 				["display-text", function(){ if (hasUpgrade('tm', 171)) return "You have " + format(player.tm.Tsinf) + " Ts Infinities, which is boosting Tsi by x" + format(tmp.tm.Tsinfeff) + ". Each Ts Infinity requires 2^1024 more Ts than the previous." }],
 			    "blank",
 				["display-text", function(){ return "You have " + format(player.tm.Ts) + " Ts (" + format(player.tm.TsGain) + "/sec), which is boosting True Meta Power base by +" + format(tmp.tm.Ts) }],
@@ -1024,6 +1031,15 @@ addLayer("tm", {
 			currencyInternalName: "Ts",
 			currencyLayer: "tm",
 		},
+		215: {
+			title: "TM Features 11",
+			description: "Unlock Ts Prestige.",
+			cost: new Decimal("100"),
+			unlocked(){ return (hasUpgrade('tm', 214)) },
+			currencyDisplayName: "Ts Infinities",
+			currencyInternalName: "Tsinf",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1050,6 +1066,32 @@ addLayer("tm", {
 		onClick(){ return player.tm.autoTM = new Decimal(0) },
 		unlocked(){ return hasUpgrade('tm', 61) },
     },
+	101: {
+		unlocked(){ return hasUpgrade('tm', 215) },
+		display() { 
+			if (player.tm.Ts.gte("2^102400")) return "<h2>Ts Prestige</h2><br>Reset EVERYTHING in the Ts tab for +" + format(tmp.tm.prestigeGain) + " Ts Prestige Points"; 
+			else return "<h2>Ts Prestige</h2><br>Reach " + format("2^102400") + " Ts";
+		},
+        canClick() { return player.tm.Ts.gte(new Decimal("2^102400")) },
+        onClick() {
+			player.tm.Tspp = player.tm.Tspp.add(tmp.tm.prestigeGain)
+            setBuyableAmount("tm", 11, new Decimal(0))
+			setBuyableAmount("tm", 12, new Decimal(0))
+			setBuyableAmount("tm", 13, new Decimal(0))
+			setBuyableAmount("tm", 21, new Decimal(0))
+			setBuyableAmount("tm", 22, new Decimal(0))
+			setBuyableAmount("tm", 23, new Decimal(0))
+			setBuyableAmount("tm", 31, new Decimal(0))
+			player.tm.Ts = new Decimal(0)
+			player.tm.Tsi = new Decimal(0)
+			player.tm.Tse = new Decimal(0)
+        },
+		style() {return { "background": "linear-gradient(90deg, #FFFFFF, #AAAAAA)",
+        "width": "225px",
+        "height": "150px",
+	    "border-radius": "10%",
+        }},
+	},
 	},
 	update(diff) {
 		let gain = new Decimal(0)
