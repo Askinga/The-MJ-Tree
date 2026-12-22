@@ -929,6 +929,17 @@ addLayer("tm", {
 			currencyInternalName: "Ts",
 			currencyLayer: "tm",
 		},
+		203: {
+			title: "TM Upg 33",
+			description: "True Exponetial boosts brew speed. It's first actual good boost!",
+			cost: new Decimal("e7300"),
+			unlocked(){ return (hasUpgrade('tm', 202)) },
+			effect(){ return player.tm.tExpo.add(1).pow(0.01) },
+			effectDisplay(){ return "x"+format(upgradeEffect('tm', 203)) },
+			currencyDisplayName: "Ts",
+			currencyInternalName: "Ts",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1017,6 +1028,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 184)) brewSpeed = brewSpeed.times(8)
 		if (hasUpgrade('tm', 185)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 185))
 		if (hasUpgrade('tm', 202)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 202))
+		if (hasUpgrade('tm', 203)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 203))
 		if (hasUpgrade('tm', 92)) brewSpeed = brewSpeed.pow(upgradeEffect('tm', 92))
 		
 		player.tm.tmpointGain = tmP
