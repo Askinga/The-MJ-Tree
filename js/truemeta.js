@@ -860,6 +860,17 @@ addLayer("tm", {
 			currencyInternalName: "tmPow",
 			currencyLayer: "tm",
 		},
+		194: {
+			title: "TM Upg 30",
+			description: "True Meta Power boosts Power Rune reset time. x10000 Tsi.",
+			cost: new Decimal("e1e30"),
+			unlocked(){ return (hasUpgrade('tm', 184)) },
+			effect(){ return player.tm.tmPow },
+			effectDisplay(){ return "x"+format(upgradeEffect('tm', 194)) },
+			currencyDisplayName: "True Meta Power",
+			currencyInternalName: "tmPow",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -912,6 +923,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 186)) Tsi = Tsi.times(222)
 		if (hasUpgrade('tm', 12)) Tsi = Tsi.times(1000)
 		if (hasUpgrade('tm', 192)) Tsi = Tsi.times(1000)
+		if (hasUpgrade('tm', 194)) Tsi = Tsi.times(10000)
 		Ts = Ts.times(tmp.tm.TsBase)
 		Ts = Ts.times(buyableEffect('tm', 11))
 		Tsi = Tsi.times(buyableEffect('tm', 21))
