@@ -1011,7 +1011,7 @@ addLayer("tm", {
 		},
 		214: {
 			title: "TM Super Upg 9",
-			description(){ return "x" + format(tmp.tm.sup9Base) + " Tsi per Ts Powero level." }, 
+			description(){ return "x" + format(tmp.tm.sup9Base) + " Tsi every Ts Powero level." }, 
 			cost: new Decimal("e22500"),
 			unlocked(){ return (hasUpgrade('tm', 213)) },
 			effect(){ return new Decimal(tmp.tm.sup9Base).pow(player.tm.pot2lv) },
