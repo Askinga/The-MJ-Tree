@@ -269,7 +269,7 @@ addLayer("tm", {
 				"resource-display",
 				"buyables",
 				"blank",
-				["display-text", function(){ return "Ts gain is also based on your True Meta Power." }],
+				["display-text", function(){ return "Ts gain is also based on your True Meta Power.<br>Ts gain is softcapped at e30000 Ts." }],
 			],
 		},
 		"Potion Brewing": {
@@ -1102,6 +1102,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 162)) Ts = Ts.times(upgradeEffect('tm', 162))
 		if (hasUpgrade('tm', 164)) Tsi = Tsi.times(tmp.tm.tm18)
 		if (hasUpgrade('tm', 172)) Ts = Ts.times(tmp.tm.Tsinfeff.pow(2))
+		Ts = softcap(Ts, new Decima("e30000"), 0.5)
 		Tsi = Tsi.times(tmp.tm.Tsinfeff)
 		if (hasUpgrade('tm', 183)) Tsi = Tsi.times(upgradeEffect('tm', 183))
 		if (hasUpgrade('tm', 185)) Tsi = Tsi.times(upgradeEffect('tm', 185))
