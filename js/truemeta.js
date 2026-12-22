@@ -958,7 +958,7 @@ addLayer("tm", {
 		},
 		204: {
 			title: "Ultimate TM 4",
-			description: "No more resets! Fully automate True Meta Rune gain and points. Also, x1e6 Tsi.",
+			description: "No more resets! Fully automate True Meta Rune gain and points. Also, x1e6 Tsi. (This also gives a boost to Mega True Meta Points!)",
 			cost: new Decimal("e250"),
 			unlocked(){ return (hasUpgrade('tm', 203)) },
 			currencyDisplayName: "Tsi",
@@ -990,6 +990,17 @@ addLayer("tm", {
 			unlocked(){ return (hasUpgrade('tm', 211)) },
 			effect(){ return player.tm.Tsi.add(1).log10() },
 			effectDisplay(){ return "x"+format(upgradeEffect('tm', 212)) },
+			currencyDisplayName: "Tse",
+			currencyInternalName: "Tse",
+			currencyLayer: "tm",
+		},
+		213: {
+			title: "TM Upg 36",
+			description: "Tse boosts brew speed and Tsi.",
+			cost: new Decimal("50"),
+			unlocked(){ return (hasUpgrade('tm', 212)) },
+			effect(){ return player.tm.Tse.add(1).pow(0.5) },
+			effectDisplay(){ return "x"+format(upgradeEffect('tm', 213)) },
 			currencyDisplayName: "Tse",
 			currencyInternalName: "Tse",
 			currencyLayer: "tm",
@@ -1051,6 +1062,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 192)) Tsi = Tsi.times(1000)
 		if (hasUpgrade('tm', 194)) Tsi = Tsi.times(10000)
 		if (hasUpgrade('tm', 204)) Tsi = Tsi.times(1000000)
+		if (hasUpgrade('tm', 213)) Tsi = Tsi.times(upgradeEffect('tm', 213))
 		if (hasUpgrade('tm', 205)) Tse = Tse.add(1)
 		if (hasUpgrade('tm', 211)) Tse = Tse.times(10)
 		Tse = Tse.times(tmp.tm.TseBase)
@@ -1093,6 +1105,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 202)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 202))
 		if (hasUpgrade('tm', 203)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 203))
 		if (hasUpgrade('tm', 212)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 212))
+		if (hasUpgrade('tm', 213)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 213))
 		if (hasUpgrade('tm', 92)) brewSpeed = brewSpeed.pow(upgradeEffect('tm', 92))
 		
 		player.tm.tmpointGain = tmP
