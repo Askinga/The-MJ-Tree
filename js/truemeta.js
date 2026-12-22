@@ -172,6 +172,10 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 196)) base = base.add(upgradeEffect('tm', 196))
 		return base
 	},
+	sup9Base(){
+		let base = new Decimal(3)
+		return base
+	},
 	Tsinf(){
 		return player.tm.Ts.add(1).log(2).div(1024).floor()
 	},
@@ -1005,6 +1009,17 @@ addLayer("tm", {
 			currencyInternalName: "Tsinf",
 			currencyLayer: "tm",
 		},
+		214: {
+			title: "TM Super Upg 9",
+			description(){ return "x" + format(tmp.tm.sup9Base) + " Tsi per Ts Powero level." }, 
+			cost: new Decimal("e22500"),
+			unlocked(){ return (hasUpgrade('tm', 213)) },
+			effect(){ return new Decimal(tmp.tm.sup9Base).pow(player.tm.pot2lv) },
+			effectDisplay(){ return "x"+format(upgradeEffect('tm', 214)) },
+			currencyDisplayName: "Ts",
+			currencyInternalName: "Ts",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1063,6 +1078,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 194)) Tsi = Tsi.times(10000)
 		if (hasUpgrade('tm', 204)) Tsi = Tsi.times(1000000)
 		if (hasUpgrade('tm', 213)) Tsi = Tsi.times(upgradeEffect('tm', 213))
+		if (hasUpgrade('tm', 214)) Tsi = Tsi.times(upgradeEffect('tm', 214))
 		if (hasUpgrade('tm', 205)) Tse = Tse.add(1)
 		if (hasUpgrade('tm', 211)) Tse = Tse.times(10)
 		Tse = Tse.times(tmp.tm.TseBase)
