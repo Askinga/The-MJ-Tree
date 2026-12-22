@@ -872,7 +872,7 @@ addLayer("tm", {
 			currencyLayer: "tm",
 		},
 		195: {
-			title: "TM Super Upg 8",
+			title: "Ultimate TM 3",
 			description: "Tsi is affected by TM Upg 26.",
 			cost: new Decimal("12"),
 			unlocked(){ return (hasUpgrade('tm', 194)) },
