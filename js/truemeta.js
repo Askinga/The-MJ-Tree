@@ -170,7 +170,7 @@ addLayer("tm", {
 		return new Decimal(1.1).pow(player.tm.pot1lv)
 	},
 	pot2(){
-		return player.tm.pot2lv.div(100)
+		return new Decimal(1).add(player.tm.pot2lv.sub(1).div(100))
 	},
     row: 7, // Row the layer is in on the tree (0 is the first row)
     hotkeys: [
@@ -269,7 +269,7 @@ addLayer("tm", {
 											else if(player.tm.pots == "Ts Powero") return "https://raw.githubusercontent.com/Askinga/The-MJ-Tree/refs/heads/Prestige-what/assets/pot2.png"}],
 				"blank",
 				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "Boosts True Meta Runes by x1.1 every time you level up this potion. Currently: x" + format(tmp.tm.pot1);
-										   else if(player.tm.pots == "Ts Powero") return "Boosts Ts gain by +^0.01 (compounding) every time you level up this potion. Currently: x" + format(tmp.tm.pot2)}],
+										   else if(player.tm.pots == "Ts Powero") return "Boosts Ts gain by +^0.01 (compounding) every time you level up this potion. Currently: ^" + format(tmp.tm.pot2)}],
 				"blank",
 				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "Requirement: " + format(player.tm.pot1time) + "/" + format(player.tm.pot1req) + " brew time, " + format(player.tm.pot1tm) + " True Meta Runes, " + format(player.tm.pot1ts) + " Ts.<br>Level " + format(player.tm.pot1lv);
 										   else if(player.tm.pots == "Ts Powero") return "Requirement: " + format(player.tm.pot2time) + "/" + format(player.tm.pot2req) + " brew time, " + format(player.tm.pot2tm) + " True Meta Runes, " + format(player.tm.pot2ts) + " Ts.<br>Level " + format(player.tm.pot2lv) }],
