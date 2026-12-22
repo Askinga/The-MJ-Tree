@@ -51,6 +51,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 113)) p = new Decimal(0.0025)
 		if (hasUpgrade('tm', 123)) p = new Decimal(0.004)
 		if (hasUpgrade('tm', 151)) p = new Decimal(0.01)
+		if (hasUpgrade('tm', 204)) p = new Decimal(1)
 		return p
 	},
 	autoPrestige(){ return player.tm.autoTM.eq(1) },
@@ -940,6 +941,15 @@ addLayer("tm", {
 			currencyInternalName: "Ts",
 			currencyLayer: "tm",
 		},
+		204: {
+			title: "Ultimate TM 4",
+			description: "No more resets! Fully automate True Meta Rune gain and points. Also, x1e6 Tsi.",
+			cost: new Decimal("e250"),
+			unlocked(){ return (hasUpgrade('tm', 203)) },
+			currencyDisplayName: "Tsi",
+			currencyInternalName: "Tsi",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -974,6 +984,8 @@ addLayer("tm", {
 		let tmP = new Decimal(1)
 		let StmP = new Decimal(1)
 		let PTMP = new Decimal(0.01)
+		let PSTMP = new Decimal(1)
+		let PMTMP = new Decimal(1) 
 		let Tspow = new Decimal(1)
 		let Tsi = new Decimal(0)
 		let Tsipow = new Decimal(1)
@@ -993,6 +1005,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 12)) Tsi = Tsi.times(1000)
 		if (hasUpgrade('tm', 192)) Tsi = Tsi.times(1000)
 		if (hasUpgrade('tm', 194)) Tsi = Tsi.times(10000)
+		if (hasUpgrade('tm', 204)) Tsi = Tsi.times(1000000)
 		Ts = Ts.times(tmp.tm.TsBase)
 		Ts = Ts.times(buyableEffect('tm', 11))
 		Tsi = Tsi.times(buyableEffect('tm', 21))
@@ -1047,8 +1060,15 @@ addLayer("tm", {
 		player.tm.tExpo = player.tm.tExpo.add(expoGain)
 		player.tm.Ts = player.tm.Ts.add(Ts)
 		player.tm.Tsi = player.tm.Tsi.add(Tsi)
+
+		if(hasUpgrade('tm', 204)) PTMP = new Decimal(1)
+		
 		if (hasUpgrade('tm', 151)) {
 			player.tm.tmpoints = player.tm.tmpoints.add(tmP.times(diff).times(PTMP))
+		}
+		if (hasUpgrade('tm', 204)) {
+			player.tm.STMP = player.tm.STMP.add((tmp.tm.MTMP).times(diff).times(PSTMP).times(player.tm.STMPch))
+			player.tm.MTMP = player.tm.MTMP.add(new Decimal(1).times(diff).times(PMTMP).times(player.tm.MTMPch))
 		}
 		if (hasUpgrade('tm', 171)) {
 			player.tm.Tsinf = tmp.tm.Tsinf
