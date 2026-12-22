@@ -106,7 +106,7 @@ addLayer("tm", {
 	},
 	Tse(){
 		let pow = new Decimal(1.5)
-		return new Decimal(1).add(player.tm.Tse.add(10).log10().log10().pow(pow).div(25))
+		return player.tm.Tse.add(10).log10().log10().div(25).add(1).pow(pow)
 	},
 	TsBase(){
 		let pow = new Decimal(1)
@@ -966,12 +966,21 @@ addLayer("tm", {
 			currencyLayer: "tm",
 		},
 		205: {
-			title: "TM Features 5",
+			title: "TM Features 10",
 			description: "Unlock Tse and 1 buyable.",
 			cost: new Decimal("e300"),
 			unlocked(){ return (hasUpgrade('tm', 204)) },
 			currencyDisplayName: "Tsi",
 			currencyInternalName: "Tsi",
+			currencyLayer: "tm",
+		},
+		211: {
+			title: "TM Upg 34",
+			description: "x10 Tse.",
+			cost: new Decimal("100"),
+			unlocked(){ return (hasUpgrade('tm', 205)) },
+			currencyDisplayName: "Tse",
+			currencyInternalName: "Tse",
 			currencyLayer: "tm",
 		},
 	},
@@ -1032,6 +1041,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 194)) Tsi = Tsi.times(10000)
 		if (hasUpgrade('tm', 204)) Tsi = Tsi.times(1000000)
 		if (hasUpgrade('tm', 205)) Tse = Tse.add(1)
+		if (hasUpgrade('tm', 211)) Tse = Tse.times(10)
 		Tse = Tse.times(tmp.tm.TseBase)
 		Tse = Tse.times(buyableEffect('tm', 31))
 		Ts = Ts.times(tmp.tm.TsBase)
