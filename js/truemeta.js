@@ -272,14 +272,14 @@ addLayer("tm", {
 										   else if(player.tm.pots == "Ts Powero") return "Boosts Ts gain by +^0.01 (compounding) every time you level up this potion. Currently: x" + format(tmp.tm.pot2)}],
 				"blank",
 				["display-text", function(){if(player.tm.pots == "True Meta Boostey") return "Requirement: " + format(player.tm.pot1time) + "/" + format(player.tm.pot1req) + " brew time, " + format(player.tm.pot1tm) + " True Meta Runes, " + format(player.tm.pot1ts) + " Ts.<br>Level " + format(player.tm.pot1lv);
-										   else if(player.tm.pots == "Ts Powero") return "Requirement: " + format(player.tm.pot2time) + "/" + format(player.tm.pot2req) + " brew time, " + format(player.tm.pot2tm) + " True Meta Runes, " + format(player.tm.pot2ts) + " Ts.<br>Level " + format(player.tm.pot2lv) }],}],
+										   else if(player.tm.pots == "Ts Powero") return "Requirement: " + format(player.tm.pot2time) + "/" + format(player.tm.pot2req) + " brew time, " + format(player.tm.pot2tm) + " True Meta Runes, " + format(player.tm.pot2ts) + " Ts.<br>Level " + format(player.tm.pot2lv) }],
 				"blank",
 				["display-text", function(){ return "Brew Speed: " + format(player.tm.brewspeed) + "/sec<br>Select a potion:" }],
 				["drop-down", ["pots",function() {
 					let available = []
 					available.push("None")
 					available.push("True Meta Boostey")
-					if(hasUpgrade('tm', 201)) avalable.push("Ts Powero")
+					if(hasUpgrade('tm', 201)) available.push("Ts Powero")
 					if(!hasUpgrade("tm",175)) available = []
 					return available
 				}
@@ -996,6 +996,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 133)) Tspow = Tspow.add(0.2)
 		if (hasUpgrade('tm', 151)) Tspow = Tspow.add(0.05)
 		if (hasUpgrade('tm', 182)) Tspow = Tspow.times(upgradeEffect('tm', 182))
+		Tspow = Tspow.times(tmp.tm.pot2)
 		if (hasUpgrade('tm', 163)) Tsipow = Tsipow.add(0.3)
 		if (hasUpgrade('tm', 171)) Tsipow = Tsipow.times(1.1)
 		if (hasUpgrade('tm', 195)) Tsipow = Tsipow.times(upgradeEffect('tm', 92))
