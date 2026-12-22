@@ -454,12 +454,12 @@ addLayer("tm", {
 		},
 		92: {
 			title: "TM Upg 26",
-			description: "Potion Brew Speed and True Meta Power +^0.01 every Ts Infinity. (Softcap at 50)",
+			description: "Potion Brew Speed and True Meta Power +^0.01 every Ts Infinity. (Softcap at 20)",
 			cost: new Decimal("8"),
 			unlocked(){ return (hasUpgrade('tm', 12)) },
 			effect(){ 
 				let eff = player.tm.Tsinf.div(100).add(1)
-				eff = softcap(eff, new Decimal("1.5"), 0.2)
+				eff = softcap(eff, new Decimal("1.2"), 0.2)
 				return eff
 			},
 			effectDisplay(){ return "^"+format(upgradeEffect('tm', 92)) },
