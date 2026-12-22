@@ -22,6 +22,8 @@ addLayer("tm", {
 		Tsi: new Decimal(0),
 		TsiG: new Decimal(0),
 		Tsinf: new Decimal(0),
+		Tse: new Decimal(0),
+		TseG: new Decimal(0),
 		pot1req: new Decimal(10),
 		pot1time: new Decimal(0),
 		pot1tm: new Decimal("e13"),
@@ -102,6 +104,10 @@ addLayer("tm", {
 		pow = pow.add(buyableEffect('tm', 23))
 		return player.tm.Tsi.add(1).log10().pow(0.5).pow(pow).add(1)
 	},
+	Tse(){
+		let pow = new Decimal(1.5)
+		return new Decimal(1).add(player.tm.Tse.add(10).log10().log10().pow(pow).div(25))
+	},
 	TsBase(){
 		let pow = new Decimal(1)
 		pow = pow.add(buyableEffect('tm', 12))
@@ -112,6 +118,10 @@ addLayer("tm", {
 		pow = pow.add(buyableEffect('tm', 22))
 		if (hasUpgrade('tm', 172)) pow = pow.add(0.5)
 		return player.tm.Ts.add(1).log10().pow(0.9).pow(pow).div(100)
+	},
+	TseBase(){
+		let pow = new Decimal(1)
+		return player.tm.Tsi.add(1).log10().pow(0.8).pow(pow).div(300)
 	},
 	Tsb1Base(){
 		return player.tm.Ts.add(1).log10().pow(0.65).add(1)
@@ -130,6 +140,9 @@ addLayer("tm", {
 	},
 	Tsb6Base(){
 		return player.tm.Tsi.div("e40").add(1).log10().pow(0.07).div(6)
+	},
+	Tsb7Base(){
+		return player.tm.Tse.add(1).log10().pow(0.5).add(1)
 	},
 	STMP() {
 		return player.tm.STMP.div(100).add(1)
@@ -246,6 +259,8 @@ addLayer("tm", {
 				["display-text", function(){ return "You have " + format(player.tm.Ts) + " Ts (" + format(player.tm.TsGain) + "/sec), which is boosting True Meta Power base by +" + format(tmp.tm.Ts) }],
 				"blank",
 				["display-text", function(){ if (hasUpgrade('tm', 152)) return "You have " + format(player.tm.Tsi) + " Tsi (" + format(player.tm.TsiG) + "/sec), which is boosting TM Upg 11 by ^" + format(tmp.tm.Tsi) }],
+				"blank",
+				["display-text", function(){ if (hasUpgrade('tm', 205)) return "You have " + format(player.tm.Tse) + " Tse (" + format(player.tm.TseG) + "/sec), which is boosting Tsi gain by ^" + formatSmall(tmp.tm.Tse) }],
 				"blank",
 				"resource-display",
 				"buyables",
@@ -950,6 +965,15 @@ addLayer("tm", {
 			currencyInternalName: "Tsi",
 			currencyLayer: "tm",
 		},
+		205: {
+			title: "TM Features 5",
+			description: "Unlock Tse and 1 buyable.",
+			cost: new Decimal("e300"),
+			unlocked(){ return (hasUpgrade('tm', 204)) },
+			currencyDisplayName: "Tsi",
+			currencyInternalName: "Tsi",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -989,6 +1013,7 @@ addLayer("tm", {
 		let Tspow = new Decimal(1)
 		let Tsi = new Decimal(0)
 		let Tsipow = new Decimal(1)
+		let Tse = new Decimal(0)
 		let brewSpeed = new Decimal(1)
 		if (hasUpgrade('tm', 32)) gain = gain.add(1)
 		gain = gain.times(tmp.tm.tmPowBoost)
@@ -1006,6 +1031,9 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 192)) Tsi = Tsi.times(1000)
 		if (hasUpgrade('tm', 194)) Tsi = Tsi.times(10000)
 		if (hasUpgrade('tm', 204)) Tsi = Tsi.times(1000000)
+		if (hasUpgrade('tm', 205)) Tse = Tse.add(1)
+		Tse = Tse.times(tmp.tm.TseBase)
+		Tse = Tse.times(buyableEffect('tm', 31))
 		Ts = Ts.times(tmp.tm.TsBase)
 		Ts = Ts.times(buyableEffect('tm', 11))
 		Tsi = Tsi.times(buyableEffect('tm', 21))
@@ -1035,6 +1063,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 163)) Tsipow = Tsipow.add(0.3)
 		if (hasUpgrade('tm', 171)) Tsipow = Tsipow.times(1.1)
 		if (hasUpgrade('tm', 195)) Tsipow = Tsipow.times(upgradeEffect('tm', 92))
+		Tsipow = Tsipow.times(tmp.tm.Tse)
 		Ts = Ts.pow(Tspow)
 		Tsi = Tsi.pow(Tsipow)
 		if (hasUpgrade('tm', 182)) brewSpeed = brewSpeed.times(10)
@@ -1050,16 +1079,19 @@ addLayer("tm", {
 		player.tm.tExpoGain = expoGain
 		player.tm.TsGain = Ts
 		player.tm.TsiG = Tsi
+		player.tm.TseG = Tse
 		player.tm.brewspeed = brewSpeed
 		gain = gain.times(diff)
 		expoGain = expoGain.times(diff)
 		Ts = Ts.times(diff)
 		Tsi = Tsi.times(diff)
+		Tse = Tse.times(diff)
 		brewSpeed = brewSpeed.times(diff)
 		player.tm.tmPow = player.tm.tmPow.add(gain)
 		player.tm.tExpo = player.tm.tExpo.add(expoGain)
 		player.tm.Ts = player.tm.Ts.add(Ts)
 		player.tm.Tsi = player.tm.Tsi.add(Tsi)
+		player.tm.Tse = player.tm.Tse.add(Tse)
 
 		if(hasUpgrade('tm', 204)) PTMP = new Decimal(1)
 		
@@ -1219,6 +1251,23 @@ addLayer("tm", {
 			let eff = base1.times(Decimal.times(base2, expo))
 			eff = softcap(eff, new Decimal(1), 0.1)
 			return eff
+		},
+	},
+	31: {
+		unlocked(){ return hasUpgrade('tm', 205) },
+		title: "Tsb7",
+        cost(x) { return new Decimal(5).add(x.times(1.3).pow(1.5).div(5)).pow(x.pow(1.325)).times(100) },
+        display() { return "Tse gain x" + format(tmp.tm.Tsb7Base) + ".<br>Cost: " + format(this.cost()) + " Tse<br>Bought: " + format(getBuyableAmount('tm', 31)) + "<br>Effect: x" + format(buyableEffect('tm', 31)) + "" },
+        canAfford() { return player.tm.Tse.gte(this.cost()) },
+        buy() {
+            player.tm.Tse = player.tm.Tse.sub(this.cost())
+            setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+        },
+		effect(x){
+			let base1 = new Decimal(tmp.tm.Tsb7Base)
+			let base2 = x
+			let expo = new Decimal(1)
+			return base1.pow(Decimal.pow(base2, expo))
 		},
 	},
 	},
