@@ -983,6 +983,17 @@ addLayer("tm", {
 			currencyInternalName: "Tse",
 			currencyLayer: "tm",
 		},
+		212: {
+			title: "TM Upg 35",
+			description: "Tsi boosts brew speed.",
+			cost: new Decimal("10000"),
+			unlocked(){ return (hasUpgrade('tm', 211)) },
+			effect(){ return player.tm.Tsi.add(1).log10() },
+			effectDisplay(){ return "x"+format(upgradeEffect('tm', 212)) },
+			currencyDisplayName: "Tse",
+			currencyInternalName: "Tse",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1081,6 +1092,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 185)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 185))
 		if (hasUpgrade('tm', 202)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 202))
 		if (hasUpgrade('tm', 203)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 203))
+		if (hasUpgrade('tm', 212)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 212))
 		if (hasUpgrade('tm', 92)) brewSpeed = brewSpeed.pow(upgradeEffect('tm', 92))
 		
 		player.tm.tmpointGain = tmP
