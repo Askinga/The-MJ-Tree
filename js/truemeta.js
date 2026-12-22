@@ -175,6 +175,7 @@ addLayer("tm", {
 	},
 	sup9Base(){
 		let base = new Decimal(3)
+		if (hasUpgrade('tm', 221)) base = base.add(1)
 		return base
 	},
 	Tsinf(){
@@ -232,7 +233,7 @@ addLayer("tm", {
 				["display-text", function(){ if (hasUpgrade('tm', 141)) return "You have " + format(player.tm.MTMP) + " Mega True Meta Points, boosting Super True Meta Points by x" + format(tmp.tm.MTMP) + "<br>You have a " + format(tmp.tm.MTMPch.times(100)) + "% chance of getting a Mega True Meta Point every time you get a Super True Meta Point."}],
 				"blank",
 				"resource-display",
-				"clickables",
+				["clickables", ["1", "2"]]
 				"blank",
 				"upgrades",
 			],
@@ -1038,6 +1039,15 @@ addLayer("tm", {
 			unlocked(){ return (hasUpgrade('tm', 214)) },
 			currencyDisplayName: "Ts Infinities",
 			currencyInternalName: "Tsinf",
+			currencyLayer: "tm",
+		},
+		221: {
+			title: "TM Upg 36",
+			description: "TM Super Upg 9 base +1.",
+			cost: new Decimal("1"),
+			unlocked(){ return (hasUpgrade('tm', 215)) },
+			currencyDisplayName: "Ts Prestige Points",
+			currencyInternalName: "Tspp",
 			currencyLayer: "tm",
 		},
 	},
