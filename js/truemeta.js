@@ -203,6 +203,10 @@ addLayer("tm", {
     effectDescription(){
       return "which is boosting ALL Universe 1 currencies by x"+format(layers.tm.effect())
     },
+	softcapDelay(){
+		let delay = new Decimal(1)
+		return new Decimal("e30000").times(delay)
+	},
 	tabFormat: {
 		"THE BIG RESET": {
 			content: [
@@ -269,7 +273,7 @@ addLayer("tm", {
 				"resource-display",
 				"buyables",
 				"blank",
-				["display-text", function(){ return "Ts gain is also based on your True Meta Power.<br>Ts gain is softcapped at e30000 Ts." }],
+				["display-text", function(){ return "Ts gain is also based on your True Meta Power.<br>Ts gain is softcapped at " + format(tmp.tm.softcapDelay) + " Ts." }],
 			],
 		},
 		"Potion Brewing": {
@@ -1115,7 +1119,7 @@ addLayer("tm", {
 		Tsipow = Tsipow.times(tmp.tm.Tse)
 		Ts = Ts.pow(Tspow)
 		Tsi = Tsi.pow(Tsipow)
-		Ts = softcap(Ts, new Decimal("e30000"), 0.5)
+		Ts = softcap(Ts, new Decimal(tmp.tm.softcapDelay), 0.5)
 		if (hasUpgrade('tm', 182)) brewSpeed = brewSpeed.times(10)
 		if (hasUpgrade('tm', 184)) brewSpeed = brewSpeed.times(8)
 		if (hasUpgrade('tm', 185)) brewSpeed = brewSpeed.times(upgradeEffect('tm', 185))
