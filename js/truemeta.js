@@ -268,7 +268,7 @@ addLayer("tm", {
 				"main-display",
 				"prestige-button",
 				"blank",
-				["display-text", function(){ return "You have " + format(player.tm.Tspp) + " Ts Prestige Points." }],
+				["display-text", function(){ return "You have " + format(player.tm.Tspp) + " Prestiged Ts." }],
 				"blank",
 				["clickables", ["10"]],
 				"blank",
@@ -1048,7 +1048,7 @@ addLayer("tm", {
 			description: "TM Super Upg 9 base +1.",
 			cost: new Decimal("1"),
 			unlocked(){ return (hasUpgrade('tm', 215)) },
-			currencyDisplayName: "Ts Prestige Points",
+			currencyDisplayName: "Prestiged Ts",
 			currencyInternalName: "Tspp",
 			currencyLayer: "tm",
 		},
@@ -1068,7 +1068,7 @@ addLayer("tm", {
 			unlocked(){ return (hasUpgrade('tm', 222)) },
 			effect(){ return player.tm.Tspp.add(1).pow(2) },
 			effectDisplay(){ return "x"+format(upgradeEffect('tm', 223)) },
-			currencyDisplayName: "Ts Prestige Points",
+			currencyDisplayName: "Prestiged Ts",
 			currencyInternalName: "Tspp",
 			currencyLayer: "tm",
 		},
@@ -1101,7 +1101,7 @@ addLayer("tm", {
 	101: {
 		unlocked(){ return hasUpgrade('tm', 215) },
 		display() { 
-			if (player.tm.Ts.gte("2^102400")) return "<h2>Ts Prestige</h2><br>Reset EVERYTHING in the Ts tab for +" + format(tmp.tm.prestigeGain) + " Ts Prestige Points"; 
+			if (player.tm.Ts.gte("2^102400")) return "<h2>Ts Prestige</h2><br>Reset EVERYTHING in the Ts tab for +" + format(tmp.tm.prestigeGain) + " Prestiged Ts"; 
 			else return "<h2>Ts Prestige</h2><br>Reach " + format("2^102400") + " Ts";
 		},
         canClick() { return player.tm.Ts.gte(new Decimal("2^102400")) },
