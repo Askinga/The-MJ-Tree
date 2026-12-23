@@ -1066,6 +1066,8 @@ addLayer("tm", {
 			description: "Ts Prestige Points boosts Tse.",
 			cost: new Decimal("3"),
 			unlocked(){ return (hasUpgrade('tm', 222)) },
+			effect(){ return player.tm.Tspp.add(1).pow(2) },
+			effectDisplay(){ return "x"+format(upgradeEffect('tm', 223)) },
 			currencyDisplayName: "Ts Prestige Points",
 			currencyInternalName: "Tspp",
 			currencyLayer: "tm",
