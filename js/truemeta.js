@@ -194,6 +194,7 @@ addLayer("tm", {
 	},
 	prestigeGain(){
 		let mult = new Decimal(1)
+		if (hasUpgrade('tm', 224)) mult = mult.times(2)
 		return new Decimal(3).pow(player.tm.Ts.add(1).div("2^102400").log("e10000")).times(mult)
 	},
     row: 7, // Row the layer is in on the tree (0 is the first row)
@@ -1069,6 +1070,15 @@ addLayer("tm", {
 			unlocked(){ return (hasUpgrade('tm', 222)) },
 			effect(){ return player.tm.Tspp.add(1).pow(2) },
 			effectDisplay(){ return "x"+format(upgradeEffect('tm', 223)) },
+			currencyDisplayName: "Prestiged Ts",
+			currencyInternalName: "Tspp",
+			currencyLayer: "tm",
+		},
+		224: {
+			title: "TM Upg 37",
+			description: "x2 Prestiged Ts.",
+			cost: new Decimal("10"),
+			unlocked(){ return (hasUpgrade('tm', 223)) },
 			currencyDisplayName: "Prestiged Ts",
 			currencyInternalName: "Tspp",
 			currencyLayer: "tm",
