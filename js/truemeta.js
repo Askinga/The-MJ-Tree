@@ -1123,14 +1123,23 @@ addLayer("tm", {
 			currencyLayer: "tm",
 		},
 		234: {
-			title: "TM Upg 39",
+			title: "TM Super Upg 11",
 			description: "Tse boosts Ts.",
 			cost: new Decimal("e13"),
-			unlocked(){ return (hasUpgrade('tm', 222)) },
+			unlocked(){ return (hasUpgrade('tm', 233)) },
 			effect(){ return player.tm.Tse.add(1).pow(300) },
 			effectDisplay(){ return "x"+format(upgradeEffect('tm', 234)) },
 			currencyDisplayName: "Tse",
 			currencyInternalName: "Tse",
+			currencyLayer: "tm",
+		},
+		235: {
+			title: "TM Keepings 4",
+			description: "Keep Tsb5 on Ts Prestige.",
+			cost: new Decimal("e41500"),
+			unlocked(){ return (hasUpgrade('tm', 234)) },
+			currencyDisplayName: "Ts",
+			currencyInternalName: "Ts",
 			currencyLayer: "tm",
 		},
 	},
@@ -1180,7 +1189,9 @@ addLayer("tm", {
 			if (!hasUpgrade('tm', 225)) {
 				setBuyableAmount("tm", 21, new Decimal(0))
 			}
-			setBuyableAmount("tm", 22, new Decimal(0))
+			if (!hasUpgrade('tm', 235)) {
+				setBuyableAmount("tm", 22, new Decimal(0))
+			}
 			setBuyableAmount("tm", 23, new Decimal(0))
 			setBuyableAmount("tm", 31, new Decimal(0))
 			setBuyableAmount("tm", 32, new Decimal(0))
