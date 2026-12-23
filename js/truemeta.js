@@ -1100,6 +1100,15 @@ addLayer("tm", {
 			currencyInternalName: "Tspp",
 			currencyLayer: "tm",
 		},
+		232: {
+			title: "TM Keepings 3",
+			description: "Keep Tsb2 on Ts Prestige.",
+			cost: new Decimal("e33000"),
+			unlocked(){ return (hasUpgrade('tm', 231)) },
+			currencyDisplayName: "Ts",
+			currencyInternalName: "Ts",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1138,7 +1147,9 @@ addLayer("tm", {
 			if (!hasUpgrade('tm', 222)) {
           	    setBuyableAmount("tm", 11, new Decimal(0))
 			}
-			setBuyableAmount("tm", 12, new Decimal(0))
+			if (!hasUpgrade('tm', 232)) {
+				setBuyableAmount("tm", 12, new Decimal(0))
+			}
 			if (!hasUpgrade('tm', 225)) {
 				setBuyableAmount("tm", 13, new Decimal(0))
 			}
