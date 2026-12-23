@@ -1122,6 +1122,17 @@ addLayer("tm", {
 			currencyInternalName: "Tspp",
 			currencyLayer: "tm",
 		},
+		234: {
+			title: "TM Upg 39",
+			description: "Tse boosts Ts.",
+			cost: new Decimal("e13"),
+			unlocked(){ return (hasUpgrade('tm', 222)) },
+			effect(){ return player.tm.Tse.add(1).pow(300) },
+			effectDisplay(){ return "x"+format(upgradeEffect('tm', 234)) },
+			currencyDisplayName: "Tse",
+			currencyInternalName: "Tse",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1240,6 +1251,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 143)) Ts = Ts.times(upgradeEffect('tm', 143))
 		if (hasUpgrade('tm', 153)) Ts = Ts.times(upgradeEffect('tm', 153))
 		if (hasUpgrade('tm', 162)) Ts = Ts.times(upgradeEffect('tm', 162))
+		if (hasUpgrade('tm', 234)) Ts = Ts.times(upgradeEffect('tm', 234))
 		if (hasUpgrade('tm', 164)) Tsi = Tsi.times(tmp.tm.tm18.add(1))
 		if (hasUpgrade('tm', 172)) Ts = Ts.times(tmp.tm.Tsinfeff.pow(2))
 		Tsi = Tsi.times(tmp.tm.Tsinfeff)
