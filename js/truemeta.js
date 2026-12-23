@@ -269,6 +269,7 @@ addLayer("tm", {
 				"prestige-button",
 				"blank",
 				["clickables", ["10"]],
+				["display-text", function(){ return "You have " + format(player.tm.Tspp) + " Ts Prestige Points." }],
 				"blank",
 				["display-text", function(){ if (hasUpgrade('tm', 171)) return "You have " + format(player.tm.Tsinf) + " Ts Infinities, which is boosting Tsi by x" + format(tmp.tm.Tsinfeff) + ". Each Ts Infinity requires 2^1024 more Ts than the previous." }],
 			    "blank",
