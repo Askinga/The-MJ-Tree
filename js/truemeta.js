@@ -269,6 +269,7 @@ addLayer("tm", {
 				"prestige-button",
 				"blank",
 				["display-text", function(){ return "You have " + format(player.tm.Tspp) + " Ts Prestige Points." }],
+				"blank",
 				["clickables", ["10"]],
 				"blank",
 				["display-text", function(){ if (hasUpgrade('tm', 171)) return "You have " + format(player.tm.Tsinf) + " Ts Infinities, which is boosting Tsi by x" + format(tmp.tm.Tsinfeff) + ". Each Ts Infinity requires 2^1024 more Ts than the previous." }],
@@ -1051,6 +1052,15 @@ addLayer("tm", {
 			currencyInternalName: "Tspp",
 			currencyLayer: "tm",
 		},
+		222: {
+			title: "TM Keepings 1",
+			description: "Keep Tsb1 on Ts Prestige.",
+			cost: new Decimal("e31750"),
+			unlocked(){ return (hasUpgrade('tm', 221)) },
+			currencyDisplayName: "Ts",
+			currencyInternalName: "Ts",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1086,7 +1096,9 @@ addLayer("tm", {
         canClick() { return player.tm.Ts.gte(new Decimal("2^102400")) },
         onClick() {
 			player.tm.Tspp = player.tm.Tspp.add(tmp.tm.prestigeGain)
-            setBuyableAmount("tm", 11, new Decimal(0))
+			if (!hasUpgrade('tm', 222)) {
+          	    setBuyableAmount("tm", 11, new Decimal(0))
+			}
 			setBuyableAmount("tm", 12, new Decimal(0))
 			setBuyableAmount("tm", 13, new Decimal(0))
 			setBuyableAmount("tm", 21, new Decimal(0))
