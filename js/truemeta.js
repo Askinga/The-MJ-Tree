@@ -1061,6 +1061,15 @@ addLayer("tm", {
 			currencyInternalName: "Ts",
 			currencyLayer: "tm",
 		},
+		223: {
+			title: "TM Super Upg 10",
+			description: "Ts Prestige Points boosts Tse.",
+			cost: new Decimal("3"),
+			unlocked(){ return (hasUpgrade('tm', 222)) },
+			currencyDisplayName: "Ts Prestige Points",
+			currencyInternalName: "Tspp",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1150,6 +1159,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 214)) Tsi = Tsi.times(upgradeEffect('tm', 214))
 		if (hasUpgrade('tm', 205)) Tse = Tse.add(1)
 		if (hasUpgrade('tm', 211)) Tse = Tse.times(10)
+		if (hasUpgrade('tm', 223)) Tse = Tse.times(upgradeEffect('tm', 223))
 		Tse = Tse.times(tmp.tm.TseBase)
 		Tse = Tse.times(buyableEffect('tm', 31))
 		Ts = Ts.times(tmp.tm.TsBase)
