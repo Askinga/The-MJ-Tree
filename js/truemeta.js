@@ -122,6 +122,7 @@ addLayer("tm", {
 	},
 	TseBase(){
 		let pow = new Decimal(1)
+		pow = pow.add(buyableEffect('tm', 32))
 		return player.tm.Tsi.add(1).log10().pow(0.8).pow(pow).div(300)
 	},
 	Tsb1Base(){
@@ -144,6 +145,9 @@ addLayer("tm", {
 	},
 	Tsb7Base(){
 		return player.tm.Tse.add(1).log10().pow(0.5).add(1)
+	},
+	Tsb8Base(){
+		return player.tm.Tse.div("e10").add(1).log10().pow(0.075).div(3.2)
 	},
 	STMP() {
 		return player.tm.STMP.div(100).add(1)
@@ -1109,6 +1113,15 @@ addLayer("tm", {
 			currencyInternalName: "Ts",
 			currencyLayer: "tm",
 		},
+		233: {
+			title: "TM Features 12",
+			description: "Unlock a buyable.",
+			cost: new Decimal("25"),
+			unlocked(){ return (hasUpgrade('tm', 232)) },
+			currencyDisplayName: "Prestiged Ts",
+			currencyInternalName: "Tspp",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1159,6 +1172,7 @@ addLayer("tm", {
 			setBuyableAmount("tm", 22, new Decimal(0))
 			setBuyableAmount("tm", 23, new Decimal(0))
 			setBuyableAmount("tm", 31, new Decimal(0))
+			setBuyableAmount("tm", 32, new Decimal(0))
 			player.tm.Ts = new Decimal(0)
 			player.tm.Tsi = new Decimal(0)
 			player.tm.Tse = new Decimal(0)
@@ -1446,6 +1460,23 @@ addLayer("tm", {
 			let base2 = x
 			let expo = new Decimal(1)
 			return base1.pow(Decimal.pow(base2, expo))
+		},
+	},
+	32: {
+		unlocked(){ return hasUpgrade('tm', 233) },
+		title: "Tsb8",
+        cost(x) { return new Decimal(15).add(x.pow(2.5)).pow(x.pow(2.25)).times("e10") },
+        display() { return "Tse gain base +^" + format(tmp.tm.Tsb8Base) + ".<br>Cost: " + format(this.cost()) + " Tse<br>Bought: " + format(getBuyableAmount('tm', 32)) + "<br>Effect: +^" + format(buyableEffect('tm', 32)) + "" },
+        canAfford() { return player.tm.Tse.gte(this.cost()) },
+        buy() {
+            player.tm.Tse = player.tm.Tse.sub(this.cost())
+            setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+        },
+		effect(x){
+			let base1 = new Decimal(tmp.tm.Tsb8Base)
+			let base2 = x
+			let expo = new Decimal(1)
+			return base1.times(Decimal.times(base2, expo))
 		},
 	},
 	},
