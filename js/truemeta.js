@@ -1004,7 +1004,7 @@ addLayer("tm", {
 			description: "Tsi boosts brew speed.",
 			cost: new Decimal("10000"),
 			unlocked(){ return (hasUpgrade('tm', 211)) },
-			effect(){ return player.tm.Tsi.add(1).log10() },
+			effect(){ return player.tm.Tsi.add(1).log10().add(1) },
 			effectDisplay(){ return "x"+format(upgradeEffect('tm', 212)) },
 			currencyDisplayName: "Tse",
 			currencyInternalName: "Tse",
