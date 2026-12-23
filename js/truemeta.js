@@ -1142,6 +1142,15 @@ addLayer("tm", {
 			currencyInternalName: "Ts",
 			currencyLayer: "tm",
 		},
+		236: {
+			title: "TM Upg 39",
+			description: "TM Upg 32 affects Tse.",
+			cost: new Decimal("50"),
+			unlocked(){ return (hasUpgrade('tm', 235)) },
+			currencyDisplayName: "Prestiged Ts",
+			currencyInternalName: "Tspp",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
@@ -1243,6 +1252,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 211)) Tse = Tse.times(10)
 		if (hasUpgrade('tm', 223)) Tse = Tse.times(upgradeEffect('tm', 223))
 		if (hasUpgrade('tm', 224)) Tse = Tse.times(50)
+		if (hasUpgrade('tm', 236)) Tse = Tse.times(upgradeEffect('tm', 202))
 		Tse = Tse.times(tmp.tm.TseBase)
 		Tse = Tse.times(buyableEffect('tm', 31))
 		Ts = Ts.times(tmp.tm.TsBase)
