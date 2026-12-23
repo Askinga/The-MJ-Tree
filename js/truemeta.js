@@ -193,7 +193,8 @@ addLayer("tm", {
 		return new Decimal(1).add(player.tm.pot2lv.div(100))
 	},
 	prestigeGain(){
-		return new Decimal(3).pow(player.tm.Ts.add(1).div("2^102400").log("e10000"))
+		let mult = new Decimal(1)
+		return new Decimal(3).pow(player.tm.Ts.add(1).div("2^102400").log("e10000")).times(mult)
 	},
     row: 7, // Row the layer is in on the tree (0 is the first row)
     hotkeys: [
