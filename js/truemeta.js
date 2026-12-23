@@ -1156,7 +1156,7 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 143)) Ts = Ts.times(upgradeEffect('tm', 143))
 		if (hasUpgrade('tm', 153)) Ts = Ts.times(upgradeEffect('tm', 153))
 		if (hasUpgrade('tm', 162)) Ts = Ts.times(upgradeEffect('tm', 162))
-		if (hasUpgrade('tm', 164)) Tsi = Tsi.times(tmp.tm.tm18)
+		if (hasUpgrade('tm', 164)) Tsi = Tsi.times(tmp.tm.tm18.add(1))
 		if (hasUpgrade('tm', 172)) Ts = Ts.times(tmp.tm.Tsinfeff.pow(2))
 		Tsi = Tsi.times(tmp.tm.Tsinfeff)
 		if (hasUpgrade('tm', 183)) Tsi = Tsi.times(upgradeEffect('tm', 183))
