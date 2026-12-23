@@ -194,7 +194,6 @@ addLayer("tm", {
 	},
 	prestigeGain(){
 		let mult = new Decimal(1)
-		if (hasUpgrade('tm', 224)) mult = mult.times(2)
 		return new Decimal(3).pow(player.tm.Ts.add(1).div("2^102400").log("e10000")).times(mult)
 	},
     row: 7, // Row the layer is in on the tree (0 is the first row)
@@ -1076,7 +1075,7 @@ addLayer("tm", {
 		},
 		224: {
 			title: "TM Upg 37",
-			description: "x2 Prestiged Ts.",
+			description: "x50 Tse.",
 			cost: new Decimal("10"),
 			unlocked(){ return (hasUpgrade('tm', 223)) },
 			currencyDisplayName: "Prestiged Ts",
@@ -1090,6 +1089,15 @@ addLayer("tm", {
 			unlocked(){ return (hasUpgrade('tm', 224)) },
 			currencyDisplayName: "Ts",
 			currencyInternalName: "Ts",
+			currencyLayer: "tm",
+		},
+		231: {
+			title: "TM Upg 38",
+			description: "x1000 Tsi.",
+			cost: new Decimal("15"),
+			unlocked(){ return (hasUpgrade('tm', 225)) },
+			currencyDisplayName: "Prestiged Ts",
+			currencyInternalName: "Tspp",
 			currencyLayer: "tm",
 		},
 	},
@@ -1183,9 +1191,11 @@ addLayer("tm", {
 		if (hasUpgrade('tm', 204)) Tsi = Tsi.times(1000000)
 		if (hasUpgrade('tm', 213)) Tsi = Tsi.times(upgradeEffect('tm', 213))
 		if (hasUpgrade('tm', 214)) Tsi = Tsi.times(upgradeEffect('tm', 214))
+		if (hasUpgrade('tm', 231)) Tsi = Tsi.times(1000)
 		if (hasUpgrade('tm', 205)) Tse = Tse.add(1)
 		if (hasUpgrade('tm', 211)) Tse = Tse.times(10)
 		if (hasUpgrade('tm', 223)) Tse = Tse.times(upgradeEffect('tm', 223))
+		if (hasUpgrade('tm', 224)) Tse = Tse.times(50)
 		Tse = Tse.times(tmp.tm.TseBase)
 		Tse = Tse.times(buyableEffect('tm', 31))
 		Ts = Ts.times(tmp.tm.TsBase)
