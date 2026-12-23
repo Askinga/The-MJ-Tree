@@ -1063,7 +1063,7 @@ addLayer("tm", {
 		},
 		223: {
 			title: "TM Super Upg 10",
-			description: "Ts Prestige Points boosts Tse.",
+			description: "Prestiged Ts boosts Tse.",
 			cost: new Decimal("3"),
 			unlocked(){ return (hasUpgrade('tm', 222)) },
 			effect(){ return player.tm.Tspp.add(1).pow(2) },
