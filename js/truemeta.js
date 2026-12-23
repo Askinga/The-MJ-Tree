@@ -1136,7 +1136,7 @@ addLayer("tm", {
 		235: {
 			title: "TM Keepings 4",
 			description: "Keep Tsb5 on Ts Prestige.",
-			cost: new Decimal("e41500"),
+			cost: new Decimal("e41750"),
 			unlocked(){ return (hasUpgrade('tm', 234)) },
 			currencyDisplayName: "Ts",
 			currencyInternalName: "Ts",
