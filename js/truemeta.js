@@ -1151,6 +1151,15 @@ addLayer("tm", {
 			currencyInternalName: "Tspp",
 			currencyLayer: "tm",
 		},
+		241: {
+			title: "TM Features 13",
+			description: "Unlock Celestials. (Hugely inspired by Antimatter Dimensions)",
+			cost: new Decimal("100"),
+			unlocked(){ return (hasUpgrade('tm', 236)) },
+			currencyDisplayName: "Prestiged Ts",
+			currencyInternalName: "Tspp",
+			currencyLayer: "tm",
+		},
 	},
 	clickables: {
     11: {
